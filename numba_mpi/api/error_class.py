@@ -16,11 +16,13 @@ _MPI_Error_class.argtypes = [ctypes.c_int, ctypes.c_void_p]
 def error_class(error_code):
     """
     Wrapper for MPI_Error_class()
+
+    Raises ValueError if `error_code` is invalid.
     """
     value = np.empty(1, dtype=np.intc)
     status = _MPI_Error_class(error_code, value.ctypes.data)
 
     if status != 0:
-        value[0] = 0
+        raise ValueError("Invalid MPI error code.")
 
     return value[0]

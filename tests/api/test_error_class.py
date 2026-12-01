@@ -22,3 +22,12 @@ def test_error_class(sut, err_const):
     result = sut(err_const)
 
     assert result == MPI.Get_error_class(err_const)
+
+
+@pytest.mark.parametrize(
+    argnames="ec", argvalues=(mpi.error_class, mpi.error_class.py_func)
+)
+def test_invalid_err_code(ec):
+    MPI.COMM_WORLD.Set_errhandler(MPI.ERRORS_RETURN)
+    with pytest.raises(ValueError):
+        ec(-1)
