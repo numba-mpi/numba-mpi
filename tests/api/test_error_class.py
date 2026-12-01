@@ -28,6 +28,10 @@ def test_error_class(sut, err_const):
     argnames="ec", argvalues=(mpi.error_class, mpi.error_class.py_func)
 )
 def test_invalid_err_code(ec):
-    MPI.COMM_WORLD.Set_errhandler(MPI.ERRORS_RETURN)
-    with pytest.raises(ValueError):
-        ec(-1)
+    try:
+        MPI.Get_error_class(-1)
+    except MPI.Exception:
+        with pytest.raises(ValueError):
+            ec(-1)
+    else:
+        pytest.skip("MPI implementation does not validate error codes.")
