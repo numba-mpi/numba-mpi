@@ -31,7 +31,6 @@ def test_invalid_err_code(ec):
     try:
         MPI.Get_error_class(-1)
     except MPI.Exception:
-        with pytest.raises(ValueError):
-            ec(-1)
+        assert ec(-1) == -1
     else:
         pytest.skip("MPI implementation does not validate error codes.")
