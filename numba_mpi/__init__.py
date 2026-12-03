@@ -14,6 +14,7 @@ from .api.custom_dtypes import (
     type_create_struct,
     type_free,
 )
+from .api.error_class import error_class
 from .api.initialized import initialized
 from .api.irecv import irecv
 from .api.isend import isend
