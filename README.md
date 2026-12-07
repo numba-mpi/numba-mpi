@@ -13,7 +13,7 @@
 [![AUR package](https://repology.org/badge/version-for-repo/aur/python:Numba-MPI.svg)](https://aur.archlinux.org/packages/python-Numba-MPI)
 [![DOI](https://zenodo.org/badge/316911228.svg)](https://zenodo.org/badge/latestdoi/316911228)
 
-### Overview
+## Overview
 
 Numba-MPI provides Python wrappers to the C MPI API callable from within [Numba JIT-compiled code](https://numba.readthedocs.io/en/stable/user/jit.html) (@jit mode). For an outline of the project, rationale, architecture, and features, refer to: [Numba-MPI paper in SoftwareX (open access)](https://www.sciencedirect.com/science/article/pii/S235271102400267X) (please cite if Numba-MPI is used in your research).
 
@@ -49,7 +49,7 @@ Features that are not implemented yet include (help welcome!):
 - support for `MPI_IN_PLACE` in `[all]gather`/`scatter` and `allreduce`
 - ...
 
-### Basic send/recv example
+## Basic send/recv example
 
 ```python
 import numba, numba_mpi, numpy as np
@@ -65,7 +65,7 @@ def test_basic_send_recv():
         numba_mpi.recv(dst_tst, source=0, tag=11)
 ```
 
-### Asynchronous isend/irecv example
+## Asynchronous isend/irecv example
 
 ```python
 import numba, numba_mpi, numpy as np
@@ -109,7 +109,7 @@ def test_async_isend_irecv():
     print("Rank", rank, ": all requests completed.")
 ```
 
-### Custom datatype handling example
+## Custom datatype handling example
 
 ```python
 import numba, numba_mpi, numpy as np
@@ -145,7 +145,7 @@ def test_custom_dtype():
     numba_mpi.type_free(mpi_dt_point)
 ```
 
-### Example comparing Numba-MPI vs. mpi4py performance
+## Example comparing Numba-MPI vs. mpi4py performance
 
 The example below compares `Numba`+`mpi4py` vs. `Numba`+`Numba-MPI` performance.
 The sample code estimates $\pi$ by numerical integration of $\int_0^1 (4/(1+x^2))dx=\pi$
@@ -223,7 +223,7 @@ if numba_mpi.rank() == 0:
 
 ![plot](https://github.com/Numba-MPI/Numba-MPI/releases/download/tip/readme_plot.png)
 
-### MPI resources on the web
+## MPI resources on the web
 
 - MPI standard and general information:
   - <https://www.mpi-forum.org/docs>
@@ -241,7 +241,7 @@ if numba_mpi.rank() == 0:
   - C++: <https://www.boost.org/doc/libs/latest/doc/html/mpi.html>
   - R: <https://cran.r-project.org/web/packages/Rmpi>
 
-### Acknowledgements
+## Acknowledgements
 
 We thank [all contributors](https://github.com/Numba-MPI/Numba-MPI/graphs/contributors) and users who reported feedback to the project
   through [GitHub issues](https://github.com/Numba-MPI/Numba-MPI/issues).
