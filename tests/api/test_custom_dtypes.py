@@ -17,6 +17,21 @@ def jit_recv(data, source=MPI.ANY_SOURCE, tag=MPI.ANY_TAG):
     return numba_mpi.recv(data, source, tag)
 
 
+@numba.njit()
+def jit_isend(data, dest, tag):
+    return numba_mpi.isend(data, dest, tag)
+
+
+@numba.njit()
+def jit_irecv(data, source=MPI.ANY_SOURCE, tag=MPI.ANY_TAG):
+    return numba_mpi.irecv(data, source, tag)
+
+
+@numba.njit
+def jit_waitall(requests):
+    return numba_mpi.waitall(requests)
+
+
 # pylint: disable=too-many-arguments,too-many-positional-arguments
 @numba.njit()
 def jit_sendrecv(
@@ -276,3 +291,60 @@ def test_sendrecv(sr, align, resize):
         np.testing.assert_equal(p_recv, p1_send)
 
     numba_mpi.type_free(particle_type)
+
+
+@pytest.mark.parametrize(
+    "isnd, ircv, wa",
+    (
+        pytest.param(
+            numba_mpi.isend, numba_mpi.irecv, numba_mpi.waitall, id="numba disabled"
+        ),
+        pytest.param(jit_isend, jit_irecv, jit_waitall, id="numba enabled"),
+    ),
+)
+def test_isend_irecv_custom_dtypes(isnd, ircv, wa):
+    some_dtype = np.dtype(
+        [
+            ("id", np.intc),
+            ("xyz", np.float64, (3,)),
+            ("id2", np.int64),
+        ],
+        align=True,
+    )
+
+    rank = numba_mpi.rank()
+    size = numba_mpi.size()
+    snd_rank = (rank + 1) % size
+    rcv_rank = (rank - 1 + size) % size
+
+    some_type = numba_mpi.type_create_struct(some_dtype)
+
+    numba_mpi.type_commit(some_type)
+
+    reqs = np.full((2,), numba_mpi.REQUEST_NULL, dtype=numba_mpi.RequestType)
+
+    xyz_fixed = (0.1, -1.5e-2, 2.98e4)
+
+    p_send = np.array([(rank, xyz_fixed, snd_rank)], dtype=some_dtype)
+
+    status, reqs[0:1] = isnd(p_send, snd_rank, rank)
+
+    assert status == numba_mpi.SUCCESS
+
+    p_recv = np.zeros_like(p_send)
+
+    status, reqs[1:2] = ircv(p_recv, rcv_rank, rcv_rank)
+
+    assert status == numba_mpi.SUCCESS
+
+    wa(reqs)
+
+    actual = p_recv
+    desired = np.array(
+        [(rcv_rank, xyz_fixed, rank)],
+        dtype=some_dtype,
+    )
+
+    np.testing.assert_equal(actual, desired)
+
+    numba_mpi.type_free(some_type)
