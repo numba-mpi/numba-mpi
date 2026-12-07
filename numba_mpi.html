@@ -23,7 +23,16 @@
 
             <h2>Contents</h2>
             <ul>
-  <li><a href="#img-srchttpsrawgithubusercontentcomnumba-mpinumba-mpimaingithubnumba_mpi_logo_with_textsvg-width128-height142-altnumba-mpi-logo-numba-mpi"><img src="https://raw.githubusercontent.com/Numba-MPI/Numba-MPI/main/.github/numba_mpi_logo_with_text.svg" width=128 height=142 alt="Numba-MPI logo"> Numba-MPI</a></li>
+  <li><a href="#img-srchttpsrawgithubusercontentcomnumba-mpinumba-mpimaingithubnumba_mpi_logo_with_textsvg-width128-height142-altnumba-mpi-logo-numba-mpi"><img src="https://raw.githubusercontent.com/Numba-MPI/Numba-MPI/main/.github/numba_mpi_logo_with_text.svg" width=128 height=142 alt="Numba-MPI logo"> Numba-MPI</a>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#basic-sendrecv-example">Basic send/recv example</a></li>
+    <li><a href="#asynchronous-isendirecv-example">Asynchronous isend/irecv example</a></li>
+    <li><a href="#custom-datatype-handling-example">Custom datatype handling example</a></li>
+    <li><a href="#example-comparing-numba-mpi-vs-mpi4py-performance">Example comparing Numba-MPI vs. mpi4py performance</a></li>
+    <li><a href="#mpi-resources-on-the-web">MPI resources on the web</a></li>
+    <li><a href="#acknowledgements">Acknowledgements</a></li>
+  </ul></li>
 </ul>
 
 
@@ -70,7 +79,7 @@ numba_mpi    </h1>
 <a href="https://aur.archlinux.org/packages/python-Numba-MPI"><img src="https://repology.org/badge/version-for-repo/aur/python:Numba-MPI.svg" alt="AUR package" /></a>
 <a href="https://zenodo.org/badge/latestdoi/316911228"><img src="https://zenodo.org/badge/316911228.svg" alt="DOI" /></a></p>
 
-<h3 id="overview">Overview</h3>
+<h2 id="overview">Overview</h2>
 
 <p>Numba-MPI provides Python wrappers to the C MPI API callable from within <a href="https://numba.readthedocs.io/en/stable/user/jit.html">Numba JIT-compiled code</a> (@jit mode). For an outline of the project, rationale, architecture, and features, refer to: <a href="https://www.sciencedirect.com/science/article/pii/S235271102400267X">Numba-MPI paper in SoftwareX (open access)</a> (please cite if Numba-MPI is used in your research).</p>
 
@@ -108,7 +117,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 <li>...</li>
 </ul>
 
-<h3 id="basic-sendrecv-example">Basic send/recv example</h3>
+<h2 id="basic-sendrecv-example">Basic send/recv example</h2>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numba</span><span class="o">,</span><span class="w"> </span><span class="nn">numba_mpi</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -125,7 +134,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 </code></pre>
 </div>
 
-<h3 id="asynchronous-isendirecv-example">Asynchronous isend/irecv example</h3>
+<h2 id="asynchronous-isendirecv-example">Asynchronous isend/irecv example</h2>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numba</span><span class="o">,</span><span class="w"> </span><span class="nn">numba_mpi</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -170,7 +179,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 </code></pre>
 </div>
 
-<h3 id="custom-datatype-handling-example">Custom datatype handling example</h3>
+<h2 id="custom-datatype-handling-example">Custom datatype handling example</h2>
 
 <div class="pdoc-code codehilite">
 <pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numba</span><span class="o">,</span><span class="w"> </span><span class="nn">numba_mpi</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -207,7 +216,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 </code></pre>
 </div>
 
-<h3 id="example-comparing-numba-mpi-vs-mpi4py-performance">Example comparing Numba-MPI vs. mpi4py performance</h3>
+<h2 id="example-comparing-numba-mpi-vs-mpi4py-performance">Example comparing Numba-MPI vs. mpi4py performance</h2>
 
 <p>The example below compares <code>Numba</code>+<code>mpi4py</code> vs. <code>Numba</code>+<code>Numba-MPI</code> performance.
 The sample code estimates $\pi$ by numerical integration of $\int_0^1 (4/(1+x^2))dx=\pi$
@@ -286,7 +295,7 @@ stem from.</p>
 
 <p><img src="https://github.com/Numba-MPI/Numba-MPI/releases/download/tip/readme_plot.png" alt="plot" /></p>
 
-<h3 id="mpi-resources-on-the-web">MPI resources on the web</h3>
+<h2 id="mpi-resources-on-the-web">MPI resources on the web</h2>
 
 <ul>
 <li>MPI standard and general information:
@@ -312,7 +321,7 @@ stem from.</p>
 </ul></li>
 </ul>
 
-<h3 id="acknowledgements">Acknowledgements</h3>
+<h2 id="acknowledgements">Acknowledgements</h2>
 
 <p>We thank <a href="https://github.com/Numba-MPI/Numba-MPI/graphs/contributors">all contributors</a> and users who reported feedback to the project
   through <a href="https://github.com/Numba-MPI/Numba-MPI/issues">GitHub issues</a>.</p>
