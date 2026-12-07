@@ -33,6 +33,44 @@ from .common import REQUEST_NULL, UNDEFINED, RequestType
 
 SUCCESS = 0
 
+# explicit listing of the public API (in the same order as the imports above)
+# so that pdoc documents its elements in the top-level TOC (issue #239)
+__all__ = [
+    "allreduce",
+    "barrier",
+    "bcast",
+    "type_commit",
+    "type_create_resized",
+    "type_create_struct",
+    "type_free",
+    "error_class",
+    "initialized",
+    "irecv",
+    "isend",
+    "Operator",
+    "query_thread",
+    "rank",
+    "recv",
+    "reduce",
+    "test",
+    "testall",
+    "testany",
+    "wait",
+    "waitall",
+    "waitany",
+    "allgather",
+    "gather",
+    "scatter",
+    "send",
+    "sendrecv",
+    "size",
+    "wtime",
+    "REQUEST_NULL",
+    "UNDEFINED",
+    "RequestType",
+    "SUCCESS",
+]
+
 try:
     __version__ = version(__name__)
 except PackageNotFoundError:
