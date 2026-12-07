@@ -339,12 +339,11 @@ def test_isend_irecv_custom_dtypes(isnd, ircv, wa):
 
     wa(reqs)
 
-    actual = p_recv
     desired = np.array(
         [(rcv_rank, xyz_fixed, rank)],
         dtype=some_dtype,
     )
 
-    np.testing.assert_equal(actual, desired)
+    np.testing.assert_equal(p_recv, desired)
 
     numba_mpi.type_free(some_type)
