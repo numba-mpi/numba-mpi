@@ -17,11 +17,15 @@ REQUEST_NULL = MPI.REQUEST_NULL.handle
 UNDEFINED = MPI.UNDEFINED
 
 _MPI4PY_DTYPES = {
-    np.dtype("uint8"): MPI.CHAR,
+    np.dtype("uint8"): MPI.UINT8_T,
+    np.dtype("uint16"): MPI.UINT16_T,
+    np.dtype("uint32"): MPI.UINT32_T,
+    np.dtype("uint64"): MPI.UINT64_T,
+    np.dtype("int16"): MPI.INT16_T,
     np.dtype("int32"): MPI.INT32_T,
     np.dtype("int64"): MPI.INT64_T,
-    np.dtype("float"): MPI.FLOAT,
-    np.dtype("double"): MPI.DOUBLE,
+    np.dtype("float32"): MPI.FLOAT,
+    np.dtype("float64"): MPI.DOUBLE,
     np.dtype("complex64"): MPI.C_FLOAT_COMPLEX,
     np.dtype("complex128"): MPI.C_DOUBLE_COMPLEX,
 }

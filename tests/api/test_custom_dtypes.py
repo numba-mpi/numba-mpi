@@ -95,18 +95,21 @@ def test_custom_dtypes(snd, rcv, align, resize):
 )
 @pytest.mark.parametrize("align", (True, False))
 def test_every_type_in_dtypes(snd, rcv, align):
-    every_dtype = np.dtype(
-        [
-            ("uint8", np.uint8),
-            ("int32", np.int32),
-            ("int64", np.int64),
-            ("float64", np.float64),
-            ("double", np.double),
-            ("complex64", np.complex64),
-            ("complex128", np.complex128),
-        ],
-        align=align,
+    test_data = (
+        ("uint8", np.uint8, 201),
+        ("uint16", np.uint16, 40_001),
+        ("uint32", np.uint32, 3_000_000_001),
+        ("uint64", np.uint64, (1 << 63) + 12_345),
+        ("int16", np.int16, -20_001),
+        ("int32", np.int32, -123_456_789),
+        ("int64", np.int64, -(1 << 50) - 7),
+        ("float32", np.float32, np.float32(-1.45e-20)),
+        ("float64", np.float64, 1.123456789012345e-200),
+        ("complex64", np.complex64, np.complex64(-1.25e-10 + 5.75e10j)),
+        ("complex128", np.complex128, -2.718281828459045e150 - 1.5e-150j),
     )
+
+    every_dtype = np.dtype([(name, dt) for name, dt, _ in test_data], align=align)
 
     comm = MPI.COMM_WORLD
     world_size = comm.Get_size()
@@ -120,15 +123,13 @@ def test_every_type_in_dtypes(snd, rcv, align):
 
     numba_mpi.type_commit(every_type)
 
-    e1 = (255, -123456789, 122, 1.45e-5, 1.122e-12, 1 + 5j, 1.873 + 3e-9j)
-    e2 = (0, 23456789, -987, -1.47e-5, 1.122e-8, 1 + 57j, 1.873 + 3e6j)
-    e_send = np.array([e1, e2], dtype=every_dtype)
+    e_send = np.array([tuple(val for _, _, val in test_data)], dtype=every_dtype)
 
     if world_rank == 0:
         for i in range(1, world_size):
             snd(e_send, i, 0)
     else:
-        e_recv = np.zeros(2, dtype=every_dtype)
+        e_recv = np.zeros_like(e_send)
         rcv(e_recv, 0, 0)
         np.testing.assert_equal(e_send, e_recv)
 
