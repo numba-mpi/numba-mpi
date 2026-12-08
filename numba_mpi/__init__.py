@@ -2,9 +2,9 @@
 .. include::../README.md
 """
 
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _version
 
-from .api import custom_dtypes
 from .api.allreduce import allreduce
 from .api.barrier import barrier
 from .api.bcast import bcast
@@ -33,17 +33,10 @@ from .common import REQUEST_NULL, UNDEFINED, RequestType
 
 SUCCESS = 0
 
-# expose every public API element in the pdoc top-level TOC (issue #239),
-# generated dynamically so the list cannot go stale as the API evolves;
-# the only module-level imports that are not public API are excluded
-__all__ = tuple(
-    name
-    for name in globals()
-    if not name.startswith("_") and name not in ("custom_dtypes", "PackageNotFoundError", "version")
-)
+__all__ = tuple(name for name in globals() if not name.startswith("_"))
 
 try:
-    __version__ = version(__name__)
-except PackageNotFoundError:
+    __version__ = _version(__name__)
+except _PackageNotFoundError:
     # package is not installed
     pass
