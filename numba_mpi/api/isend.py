@@ -62,6 +62,8 @@ def isend(data, dest, tag=0):
         return __isend(data, dest, tag)
 
     try:
+        request_buffer = _allocate_numpy_array_of_request_handles()
+
         request = MPI.COMM_WORLD.Isend(
             [
                 data,
@@ -71,6 +73,7 @@ def isend(data, dest, tag=0):
             dest,
             tag,
         )
+        request_buffer[0] = request.handle
         return MPI.SUCCESS, request.handle
     except MPI.Exception as exception:
         return exception.error_code

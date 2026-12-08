@@ -64,12 +64,16 @@ def irecv(data, source=ANY_SOURCE, tag=ANY_TAG):
         return __irecv(data, source, tag)
 
     try:
+        request_buffer = _allocate_numpy_array_of_request_handles()
+
         request = MPI.COMM_WORLD.Irecv(
             [data, data.size, _dtype_to_mpitype(data.dtype)],
             source,
             tag,
         )
-        return MPI.SUCCESS, request.handle
+
+        request_buffer[0] = request.handle
+        return MPI.SUCCESS, request_buffer
     except MPI.Exception as exception:
         return exception.error_code
 
