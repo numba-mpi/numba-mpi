@@ -5,7 +5,6 @@
 import ctypes
 
 import numba
-import numpy as np
 from mpi4py import MPI
 from mpi4py.MPI import ANY_SOURCE, ANY_TAG
 
@@ -13,7 +12,6 @@ from numba_mpi.api.custom_dtypes import _dtype_to_mpitype
 from numba_mpi.api.requests import _allocate_numpy_array_of_request_handles
 from numba_mpi.common import (
     ZERO_SIZE_BYTE_ARRAY,
-    RequestType,
     _MPI_Comm_World_ptr,
     libmpi,
     send_recv_async_args,
