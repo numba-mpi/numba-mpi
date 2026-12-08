@@ -5,6 +5,7 @@
 import ctypes
 
 import numba
+import numpy as np
 from mpi4py import MPI
 from mpi4py.MPI import ANY_SOURCE, ANY_TAG
 
@@ -12,11 +13,12 @@ from numba_mpi.api.custom_dtypes import _dtype_to_mpitype
 from numba_mpi.api.requests import _allocate_numpy_array_of_request_handles
 from numba_mpi.common import (
     ZERO_SIZE_BYTE_ARRAY,
+    RequestType,
     _MPI_Comm_World_ptr,
     libmpi,
     send_recv_async_args,
 )
-from numba_mpi.utils import _mpi_addr, _mpi_dtype
+from numba_mpi.utils import _cast_mpi4py_req_to_reqtype, _mpi_addr, _mpi_dtype
 
 _MPI_Irecv = libmpi.MPI_Irecv
 _MPI_Irecv.restype = ctypes.c_int
@@ -72,7 +74,7 @@ def irecv(data, source=ANY_SOURCE, tag=ANY_TAG):
             tag,
         )
 
-        request_buffer[0] = request.handle
+        request_buffer[0] = _cast_mpi4py_req_to_reqtype(request)
         return MPI.SUCCESS, request_buffer
     except MPI.Exception as exception:
         return exception.error_code
