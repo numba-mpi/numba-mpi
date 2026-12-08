@@ -46,6 +46,114 @@
             <h2>API Documentation</h2>
                 <ul class="memberlist">
             <li>
+                    <a class="function" href="#allreduce">allreduce</a>
+            </li>
+            <li>
+                    <a class="function" href="#barrier">barrier</a>
+            </li>
+            <li>
+                    <a class="function" href="#bcast">bcast</a>
+            </li>
+            <li>
+                    <a class="function" href="#type_commit">type_commit</a>
+            </li>
+            <li>
+                    <a class="function" href="#type_create_resized">type_create_resized</a>
+            </li>
+            <li>
+                    <a class="function" href="#type_create_struct">type_create_struct</a>
+            </li>
+            <li>
+                    <a class="function" href="#type_free">type_free</a>
+            </li>
+            <li>
+                    <a class="function" href="#error_class">error_class</a>
+            </li>
+            <li>
+                    <a class="function" href="#initialized">initialized</a>
+            </li>
+            <li>
+                    <a class="function" href="#irecv">irecv</a>
+            </li>
+            <li>
+                    <a class="function" href="#isend">isend</a>
+            </li>
+            <li>
+                    <a class="class" href="#Operator">Operator</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="variable" href="#Operator.MAX">MAX</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Operator.MIN">MIN</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#Operator.SUM">SUM</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="function" href="#query_thread">query_thread</a>
+            </li>
+            <li>
+                    <a class="function" href="#rank">rank</a>
+            </li>
+            <li>
+                    <a class="function" href="#recv">recv</a>
+            </li>
+            <li>
+                    <a class="function" href="#reduce">reduce</a>
+            </li>
+            <li>
+                    <a class="function" href="#test">test</a>
+            </li>
+            <li>
+                    <a class="function" href="#testall">testall</a>
+            </li>
+            <li>
+                    <a class="function" href="#testany">testany</a>
+            </li>
+            <li>
+                    <a class="function" href="#wait">wait</a>
+            </li>
+            <li>
+                    <a class="function" href="#waitall">waitall</a>
+            </li>
+            <li>
+                    <a class="function" href="#waitany">waitany</a>
+            </li>
+            <li>
+                    <a class="function" href="#allgather">allgather</a>
+            </li>
+            <li>
+                    <a class="function" href="#gather">gather</a>
+            </li>
+            <li>
+                    <a class="function" href="#scatter">scatter</a>
+            </li>
+            <li>
+                    <a class="function" href="#send">send</a>
+            </li>
+            <li>
+                    <a class="function" href="#sendrecv">sendrecv</a>
+            </li>
+            <li>
+                    <a class="function" href="#size">size</a>
+            </li>
+            <li>
+                    <a class="function" href="#wtime">wtime</a>
+            </li>
+            <li>
+                    <a class="variable" href="#REQUEST_NULL">REQUEST_NULL</a>
+            </li>
+            <li>
+                    <a class="variable" href="#UNDEFINED">UNDEFINED</a>
+            </li>
+            <li>
+                    <a class="variable" href="#RequestType">RequestType</a>
+            </li>
+            <li>
                     <a class="variable" href="#SUCCESS">SUCCESS</a>
             </li>
     </ul>
@@ -83,13 +191,13 @@ numba_mpi    </h1>
 
 <p>Numba-MPI provides Python wrappers to the C MPI API callable from within <a href="https://numba.readthedocs.io/en/stable/user/jit.html">Numba JIT-compiled code</a> (@jit mode). For an outline of the project, rationale, architecture, and features, refer to: <a href="https://www.sciencedirect.com/science/article/pii/S235271102400267X">Numba-MPI paper in SoftwareX (open access)</a> (please cite if Numba-MPI is used in your research).</p>
 
-<p>Support is provided for a subset of MPI routines covering: <code>size</code>/<code>rank</code>, <code>send</code>/<code>recv</code>, <code>sendrecv</code>, <code>allreduce</code>, <code>reduce</code>, <code>bcast</code>, <code>scatter</code>/<code>gather</code> &amp; <code>allgather</code>, <code>barrier</code>, <code>wtime</code>
-and basic asynchronous communication with <code>isend</code>/<code>irecv</code> (for contiguous arrays only); for request handling including <code>wait</code>/<code>waitall</code>/<code>waitany</code> and <code>test</code>/<code>testall</code>/<code>testany</code>.</p>
+<p>Support is provided for a subset of MPI routines covering: <code><a href="#size">size</a></code>/<code><a href="#rank">rank</a></code>, <code><a href="#send">send</a></code>/<code><a href="#recv">recv</a></code>, <code><a href="#sendrecv">sendrecv</a></code>, <code><a href="#allreduce">allreduce</a></code>, <code><a href="#reduce">reduce</a></code>, <code><a href="#bcast">bcast</a></code>, <code><a href="#scatter">scatter</a></code>/<code><a href="#gather">gather</a></code> &amp; <code><a href="#allgather">allgather</a></code>, <code><a href="#barrier">barrier</a></code>, <code><a href="#wtime">wtime</a></code>
+and basic asynchronous communication with <code><a href="#isend">isend</a></code>/<code><a href="#irecv">irecv</a></code> (for contiguous arrays only); for request handling including <code><a href="#wait">wait</a></code>/<code><a href="#waitall">waitall</a></code>/<code><a href="#waitany">waitany</a></code> and <code><a href="#test">test</a></code>/<code><a href="#testall">testall</a></code>/<code><a href="#testany">testany</a></code>.</p>
 
 <p>The API uses NumPy and supports both numeric and character datatypes (e.g., <code>broadcast</code>).
 Initial JIT-compilable support for custom datatypes (i.e. structures defined with <code>np.dtype</code>) has been gradually introduced since v1.4, and
-as of now covers <code>send</code>, <code>recv</code> and <code>sendrecv</code> functions. Note that it relies on (intentionally) non-JIT-compilable <code>type_create_struct</code>,
-<code>type_create_resized</code>, <code>type_commit</code> and <code>type_free</code> (see <a href="#custom-datatype-handling-example">example below</a>). For custom datatypes,
+as of now covers <code><a href="#send">send</a></code>, <code><a href="#recv">recv</a></code> and <code><a href="#sendrecv">sendrecv</a></code> functions. Note that it relies on (intentionally) non-JIT-compilable <code><a href="#type_create_struct">type_create_struct</a></code>,
+<code><a href="#type_create_resized">type_create_resized</a></code>, <code><a href="#type_commit">type_commit</a></code> and <code><a href="#type_free">type_free</a></code> (see <a href="#custom-datatype-handling-example">example below</a>). For custom datatypes,
 type checks are only performed when run without JIT compilation (e.g. by setting <code>NUMBA_DISABLE_JIT=1</code>). With JIT-compilation enabled,
 custom data structures are sent byte-by-byte without type checks, but in an alignment-aware manner.</p>
 
@@ -113,7 +221,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 
 <ul>
 <li>support for non-default communicators</li>
-<li>support for <code>MPI_IN_PLACE</code> in <code>[all]gather</code>/<code>scatter</code> and <code>allreduce</code></li>
+<li>support for <code>MPI_IN_PLACE</code> in <code>[all]gather</code>/<code><a href="#scatter">scatter</a></code> and <code><a href="#allreduce">allreduce</a></code></li>
 <li>...</li>
 </ul>
 
@@ -127,10 +235,10 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
     <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">])</span>
     <span class="n">dst_tst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">numba_mpi</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="n">numba_mpi</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="n">dst_tst</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n"><a href="#send">numba_mpi.send</a></span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n"><a href="#recv">numba_mpi.recv</a></span><span class="p">(</span><span class="n">dst_tst</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
 </code></pre>
 </div>
 
@@ -141,8 +249,8 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 
 <span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_async_isend_irecv</span><span class="p">():</span>
-    <span class="n">rank</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span>
-    <span class="n">size</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n"><a href="#size">numba_mpi.size</a></span><span class="p">()</span>
 
     <span class="k">assert</span> <span class="n">size</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"This example requires exactly 4 MPI processes."</span>
 
@@ -152,21 +260,21 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
     <span class="n">send_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
     <span class="n">recv_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">send_data</span><span class="p">)</span>
 
-    <span class="n">reqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">REQUEST_NULL</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numba_mpi</span><span class="o">.</span><span class="n">RequestType</span><span class="p">)</span>
+    <span class="n">reqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n"><a href="#REQUEST_NULL">numba_mpi.REQUEST_NULL</a></span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n"><a href="#RequestType">numba_mpi.RequestType</a></span><span class="p">)</span>
 
-    <span class="n">status</span><span class="p">,</span> <span class="n">send_req</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">isend</span><span class="p">(</span><span class="n">send_data</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="n">send_to</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">send_req</span> <span class="o">=</span> <span class="n"><a href="#isend">numba_mpi.isend</a></span><span class="p">(</span><span class="n">send_data</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="n">send_to</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="n"><a href="#SUCCESS">numba_mpi.SUCCESS</a></span>
     <span class="n">reqs</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">send_req</span>
 
-    <span class="n">status</span><span class="p">,</span> <span class="n">recv_req</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">irecv</span><span class="p">(</span><span class="n">recv_data</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">recv_from</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">recv_req</span> <span class="o">=</span> <span class="n"><a href="#irecv">numba_mpi.irecv</a></span><span class="p">(</span><span class="n">recv_data</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">recv_from</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="n"><a href="#SUCCESS">numba_mpi.SUCCESS</a></span>
     <span class="n">reqs</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">recv_req</span>
 
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">status</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">waitany</span><span class="p">(</span><span class="n">reqs</span><span class="p">)</span>
+        <span class="n">status</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n"><a href="#waitany">numba_mpi.waitany</a></span><span class="p">(</span><span class="n">reqs</span><span class="p">)</span>
         <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="n"><a href="#SUCCESS">numba_mpi.SUCCESS</a></span>
 
-        <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">UNDEFINED</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n"><a href="#UNDEFINED">numba_mpi.UNDEFINED</a></span><span class="p">:</span>
             <span class="k">break</span>
         <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">"Rank"</span><span class="p">,</span> <span class="n">rank</span><span class="p">,</span> <span class="s2">": send completed."</span><span class="p">)</span>
@@ -186,12 +294,12 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 
 <span class="nd">@numba</span><span class="o">.</span><span class="n">jit</span><span class="p">()</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">number_crunching</span><span class="p">(</span><span class="n">p_send</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">numba_mpi</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">p_send</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n"><a href="#send">numba_mpi.send</a></span><span class="p">(</span><span class="n">p_send</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">p_recv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">p_send</span><span class="p">)</span>
-        <span class="n">numba_mpi</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="n">p_recv</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+        <span class="n"><a href="#recv">numba_mpi.recv</a></span><span class="p">(</span><span class="n">p_recv</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">p_recv</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_custom_dtype</span><span class="p">():</span>
@@ -203,8 +311,8 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
         <span class="n">align</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">mpi_dt_point</span> <span class="o">=</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">type_create_struct</span><span class="p">(</span><span class="n">point_dt</span><span class="p">)</span>
-    <span class="n">numba_mpi</span><span class="o">.</span><span class="n">type_commit</span><span class="p">(</span><span class="n">mpi_dt_point</span><span class="p">)</span>
+    <span class="n">mpi_dt_point</span> <span class="o">=</span> <span class="n"><a href="#type_create_struct">numba_mpi.type_create_struct</a></span><span class="p">(</span><span class="n">point_dt</span><span class="p">)</span>
+    <span class="n"><a href="#type_commit">numba_mpi.type_commit</a></span><span class="p">(</span><span class="n">mpi_dt_point</span><span class="p">)</span>
     <span class="n">number_crunching</span><span class="p">(</span><span class="n">p_send</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span> 
         <span class="p">[</span>
             <span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span> <span class="mi">99</span><span class="p">),</span>
@@ -212,7 +320,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
         <span class="p">],</span>
         <span class="n">dtype</span><span class="o">=</span><span class="n">point_dt</span>
     <span class="p">))</span>
-    <span class="n">numba_mpi</span><span class="o">.</span><span class="n">type_free</span><span class="p">(</span><span class="n">mpi_dt_point</span><span class="p">)</span>
+    <span class="n"><a href="#type_free">numba_mpi.type_free</a></span><span class="p">(</span><span class="n">mpi_dt_point</span><span class="p">)</span>
 </code></pre>
 </div>
 
@@ -221,7 +329,7 @@ Windows (<a href="https://docs.microsoft.com/en-us/message-passing-interface/mic
 <p>The example below compares <code>Numba</code>+<code>mpi4py</code> vs. <code>Numba</code>+<code>Numba-MPI</code> performance.
 The sample code estimates $\pi$ by numerical integration of $\int_0^1 (4/(1+x^2))dx=\pi$
 dividing the workload into <code>n_intervals</code> handled by separate MPI processes
-and then obtaining a sum using <code>allreduce</code> (see, e.g., analogous <a href="https://www.mathworks.com/help/parallel-computing/numerical-estimation-of-pi-using-message-passing.html">Matlab docs example</a>).
+and then obtaining a sum using <code><a href="#allreduce">allreduce</a></code> (see, e.g., analogous <a href="https://www.mathworks.com/help/parallel-computing/numerical-estimation-of-pi-using-message-passing.html">Matlab docs example</a>).
 The computation is carried out in a JIT-compiled function <code>get_pi_part()</code> and is repeated
 <code>N_TIMES</code>. The repetitions and the MPI-handled reduction are done outside or
 inside of the JIT-compiled block for <code>mpi4py</code> and <code>Numba-MPI</code>, respectively.
@@ -258,8 +366,8 @@ stem from.</p>
     <span class="n">pi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">])</span>
     <span class="n">part</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_TIMES</span><span class="p">):</span>
-        <span class="n">part</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_pi_part</span><span class="p">(</span><span class="n">n_intervals</span><span class="p">,</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">(),</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
-        <span class="n">numba_mpi</span><span class="o">.</span><span class="n">allreduce</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">Operator</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>
+        <span class="n">part</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_pi_part</span><span class="p">(</span><span class="n">n_intervals</span><span class="p">,</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">(),</span> <span class="n"><a href="#size">numba_mpi.size</a></span><span class="p">())</span>
+        <span class="n"><a href="#allreduce">numba_mpi.allreduce</a></span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n"><a href="#Operator.SUM">numba_mpi.Operator.SUM</a></span><span class="p">)</span>
         <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">&lt;</span> <span class="n">RTOL</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">pi_mpi4py</span><span class="p">(</span><span class="n">n_intervals</span><span class="p">):</span>
@@ -281,13 +389,13 @@ stem from.</p>
             <span class="n">repeat</span><span class="o">=</span><span class="mi">10</span>
         <span class="p">)))</span>
 
-<span class="k">if</span> <span class="n">numba_mpi</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="k">if</span> <span class="n"><a href="#rank">numba_mpi.rank</a></span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.3</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">tight_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">plot_y</span><span class="p">[</span><span class="s1">'mpi4py'</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">plot_y</span><span class="p">[</span><span class="s1">'numba_mpi'</span><span class="p">]),</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'number of MPI calls per interval'</span><span class="p">)</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'mpi4py/Numba-MPI wall-time ratio'</span><span class="p">)</span>
-    <span class="n">pyplot</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'mpiexec -np </span><span class="si">{</span><span class="n">numba_mpi</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">pyplot</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'mpiexec -np </span><span class="si">{</span><span class="n"><a href="#size">numba_mpi.size</a></span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
     <span class="n">pyplot</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s1">'readme_plot.svg'</span><span class="p">)</span>
 </code></pre>
@@ -340,9 +448,9 @@ We further acknowledge Poland’s high-performance computing infrastructure <a h
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a><span class="sd">.. include::../README.md</span>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="sd">"""</span>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">custom_dtypes</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span> <span class="k">as</span> <span class="n">_PackageNotFoundError</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span> <span class="k">as</span> <span class="n">_version</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
 </span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.api.allreduce</span><span class="w"> </span><span class="kn">import</span> <span class="n">allreduce</span>
 </span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.api.barrier</span><span class="w"> </span><span class="kn">import</span> <span class="n">barrier</span>
 </span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.api.bcast</span><span class="w"> </span><span class="kn">import</span> <span class="n">bcast</span>
@@ -371,15 +479,1259 @@ We further acknowledge Poland’s high-performance computing infrastructure <a h
 </span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>
 </span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="n">SUCCESS</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a><span class="k">try</span><span class="p">:</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>    <span class="n">__version__</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a><span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    <span class="c1"># package is not installed</span>
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>    <span class="k">pass</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">))</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a><span class="k">try</span><span class="p">:</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    <span class="n">__version__</span> <span class="o">=</span> <span class="n">_version</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a><span class="k">except</span> <span class="n">_PackageNotFoundError</span><span class="p">:</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>    <span class="c1"># package is not installed</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>    <span class="k">pass</span>
 </span></pre></div>
 
 
             </section>
+                <section id="allreduce">
+                            <input id="allreduce-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">allreduce</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">sendobj</span>, </span><span class="param"><span class="n">recvobj</span>, </span><span class="param"><span class="n">operator</span><span class="o">=&lt;</span><span class="n"><a href="#Operator.SUM">Operator.SUM</a></span><span class="p">:</span> <span class="mi">137656604317952</span><span class="o">&gt;</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="allreduce-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#allreduce"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="allreduce-27"><a href="#allreduce-27"><span class="linenos">27</span></a><span class="k">def</span><span class="w"> </span><span class="nf">allreduce</span><span class="p">(</span>
+</span><span id="allreduce-28"><a href="#allreduce-28"><span class="linenos">28</span></a>    <span class="n">sendobj</span><span class="p">,</span> <span class="n">recvobj</span><span class="p">,</span> <span class="n">operator</span><span class="o">=</span><span class="n">Operator</span><span class="o">.</span><span class="n">SUM</span>
+</span><span id="allreduce-29"><a href="#allreduce-29"><span class="linenos">29</span></a><span class="p">):</span>  <span class="c1"># pylint: disable=unused-argument</span>
+</span><span id="allreduce-30"><a href="#allreduce-30"><span class="linenos">30</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Allreduce</span>
+</span><span id="allreduce-31"><a href="#allreduce-31"><span class="linenos">31</span></a><span class="sd">    Note that complex datatypes and user-defined functions are not properly supported.</span>
+</span><span id="allreduce-32"><a href="#allreduce-32"><span class="linenos">32</span></a><span class="sd">    Returns integer status code (0 == MPI_SUCCESS)</span>
+</span><span id="allreduce-33"><a href="#allreduce-33"><span class="linenos">33</span></a><span class="sd">    """</span>
+</span><span id="allreduce-34"><a href="#allreduce-34"><span class="linenos">34</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sendobj</span><span class="p">,</span> <span class="n">Number</span><span class="p">):</span>
+</span><span id="allreduce-35"><a href="#allreduce-35"><span class="linenos">35</span></a>        <span class="c1"># reduce a single number</span>
+</span><span id="allreduce-36"><a href="#allreduce-36"><span class="linenos">36</span></a>        <span class="n">sendobj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sendobj</span><span class="p">])</span>
+</span><span id="allreduce-37"><a href="#allreduce-37"><span class="linenos">37</span></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Allreduce</span><span class="p">(</span>
+</span><span id="allreduce-38"><a href="#allreduce-38"><span class="linenos">38</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allreduce-39"><a href="#allreduce-39"><span class="linenos">39</span></a>            <span class="n">recvobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allreduce-40"><a href="#allreduce-40"><span class="linenos">40</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="allreduce-41"><a href="#allreduce-41"><span class="linenos">41</span></a>            <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">sendobj</span><span class="p">),</span>
+</span><span id="allreduce-42"><a href="#allreduce-42"><span class="linenos">42</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">operator</span><span class="p">),</span>
+</span><span id="allreduce-43"><a href="#allreduce-43"><span class="linenos">43</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="allreduce-44"><a href="#allreduce-44"><span class="linenos">44</span></a>        <span class="p">)</span>
+</span><span id="allreduce-45"><a href="#allreduce-45"><span class="linenos">45</span></a>
+</span><span id="allreduce-46"><a href="#allreduce-46"><span class="linenos">46</span></a>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sendobj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="allreduce-47"><a href="#allreduce-47"><span class="linenos">47</span></a>        <span class="c1"># reduce an array</span>
+</span><span id="allreduce-48"><a href="#allreduce-48"><span class="linenos">48</span></a>        <span class="n">sendobj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">sendobj</span><span class="p">)</span>
+</span><span id="allreduce-49"><a href="#allreduce-49"><span class="linenos">49</span></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Allreduce</span><span class="p">(</span>
+</span><span id="allreduce-50"><a href="#allreduce-50"><span class="linenos">50</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allreduce-51"><a href="#allreduce-51"><span class="linenos">51</span></a>            <span class="n">recvobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allreduce-52"><a href="#allreduce-52"><span class="linenos">52</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="allreduce-53"><a href="#allreduce-53"><span class="linenos">53</span></a>            <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">sendobj</span><span class="p">),</span>
+</span><span id="allreduce-54"><a href="#allreduce-54"><span class="linenos">54</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">operator</span><span class="p">),</span>
+</span><span id="allreduce-55"><a href="#allreduce-55"><span class="linenos">55</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="allreduce-56"><a href="#allreduce-56"><span class="linenos">56</span></a>        <span class="p">)</span>
+</span><span id="allreduce-57"><a href="#allreduce-57"><span class="linenos">57</span></a>
+</span><span id="allreduce-58"><a href="#allreduce-58"><span class="linenos">58</span></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="allreduce-59"><a href="#allreduce-59"><span class="linenos">59</span></a>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type </span><span class="si">{</span><span class="n">sendobj</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="allreduce-60"><a href="#allreduce-60"><span class="linenos">60</span></a>
+</span><span id="allreduce-61"><a href="#allreduce-61"><span class="linenos">61</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Allreduce
+Note that complex datatypes and user-defined functions are not properly supported.
+Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="barrier">
+                            <input id="barrier-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">barrier</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="barrier-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#barrier"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="barrier-16"><a href="#barrier-16"><span class="linenos">16</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="barrier-17"><a href="#barrier-17"><span class="linenos">17</span></a><span class="k">def</span><span class="w"> </span><span class="nf">barrier</span><span class="p">():</span>
+</span><span id="barrier-18"><a href="#barrier-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Barrier(). Returns integer status code (0 == MPI_SUCCESS)"""</span>
+</span><span id="barrier-19"><a href="#barrier-19"><span class="linenos">19</span></a>    <span class="k">return</span> <span class="n">_MPI_Barrier</span><span class="p">(</span><span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">))</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Barrier(). Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="bcast">
+                            <input id="bcast-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">bcast</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">data</span>, </span><span class="param"><span class="n">root</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="bcast-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#bcast"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="bcast-56"><a href="#bcast-56"><span class="linenos">56</span></a><span class="k">def</span><span class="w"> </span><span class="nf">bcast</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
+</span><span id="bcast-57"><a href="#bcast-57"><span class="linenos">57</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Bcast(). Returns integer status code (0 == MPI_SUCCESS)"""</span>
+</span><span id="bcast-58"><a href="#bcast-58"><span class="linenos">58</span></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="s2">"S1"</span><span class="p">):</span>
+</span><span id="bcast-59"><a href="#bcast-59"><span class="linenos">59</span></a>        <span class="k">return</span> <span class="n">impl_chararray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
+</span><span id="bcast-60"><a href="#bcast-60"><span class="linenos">60</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="bcast-61"><a href="#bcast-61"><span class="linenos">61</span></a>        <span class="k">return</span> <span class="n">impl_ndarray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
+</span><span id="bcast-62"><a href="#bcast-62"><span class="linenos">62</span></a>
+</span><span id="bcast-63"><a href="#bcast-63"><span class="linenos">63</span></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Bcast(). Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="type_commit">
+                            <input id="type_commit-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">type_commit</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">mpi_type</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="type_commit-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#type_commit"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="type_commit-16"><a href="#type_commit-16"><span class="linenos">16</span></a><span class="k">def</span><span class="w"> </span><span class="nf">type_commit</span><span class="p">(</span><span class="n">mpi_type</span><span class="p">):</span>
+</span><span id="type_commit-17"><a href="#type_commit-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Type_commit. Commits a data type.</span>
+</span><span id="type_commit-18"><a href="#type_commit-18"><span class="linenos">18</span></a><span class="sd">    Additionally, it checks if extent of a `mpi_type` is set correctly;</span>
+</span><span id="type_commit-19"><a href="#type_commit-19"><span class="linenos">19</span></a><span class="sd">    otherwise raises `ValueError`.</span>
+</span><span id="type_commit-20"><a href="#type_commit-20"><span class="linenos">20</span></a>
+</span><span id="type_commit-21"><a href="#type_commit-21"><span class="linenos">21</span></a><span class="sd">    Args:</span>
+</span><span id="type_commit-22"><a href="#type_commit-22"><span class="linenos">22</span></a><span class="sd">        mpi_type (MPI_Datatype): input datatype to commit.</span>
+</span><span id="type_commit-23"><a href="#type_commit-23"><span class="linenos">23</span></a>
+</span><span id="type_commit-24"><a href="#type_commit-24"><span class="linenos">24</span></a><span class="sd">    Returns:</span>
+</span><span id="type_commit-25"><a href="#type_commit-25"><span class="linenos">25</span></a><span class="sd">        None</span>
+</span><span id="type_commit-26"><a href="#type_commit-26"><span class="linenos">26</span></a><span class="sd">    """</span>
+</span><span id="type_commit-27"><a href="#type_commit-27"><span class="linenos">27</span></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">__MPIPY2F_TO_DTYPE</span><span class="p">[</span><span class="n">mpi_type</span><span class="o">.</span><span class="n">py2f</span><span class="p">()]</span><span class="o">.</span><span class="n">itemsize</span>
+</span><span id="type_commit-28"><a href="#type_commit-28"><span class="linenos">28</span></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">mpi_type</span><span class="o">.</span><span class="n">extent</span>
+</span><span id="type_commit-29"><a href="#type_commit-29"><span class="linenos">29</span></a>
+</span><span id="type_commit-30"><a href="#type_commit-30"><span class="linenos">30</span></a>    <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">:</span>
+</span><span id="type_commit-31"><a href="#type_commit-31"><span class="linenos">31</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="type_commit-32"><a href="#type_commit-32"><span class="linenos">32</span></a>            <span class="sa">f</span><span class="s2">"Size of the passed dtype (</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">) "</span>
+</span><span id="type_commit-33"><a href="#type_commit-33"><span class="linenos">33</span></a>            <span class="sa">f</span><span class="s2">"does not match its extent (</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="type_commit-34"><a href="#type_commit-34"><span class="linenos">34</span></a>            <span class="s2">"Use align=True when using np.dtype(..., align=True) "</span>
+</span><span id="type_commit-35"><a href="#type_commit-35"><span class="linenos">35</span></a>            <span class="s2">"or change the extent with numba_mpi.type_create_resized(..., extent=dtype.itemsize)"</span>
+</span><span id="type_commit-36"><a href="#type_commit-36"><span class="linenos">36</span></a>        <span class="p">)</span>
+</span><span id="type_commit-37"><a href="#type_commit-37"><span class="linenos">37</span></a>
+</span><span id="type_commit-38"><a href="#type_commit-38"><span class="linenos">38</span></a>    <span class="n">mpi_type</span><span class="o">.</span><span class="n">Commit</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Type_commit. Commits a data type.
+Additionally, it checks if extent of a <code>mpi_type</code> is set correctly;
+otherwise raises <code>ValueError</code>.</p>
+
+<p>Args:
+    mpi_type (MPI_Datatype): input datatype to commit.</p>
+
+<p>Returns:
+    None</p>
+</div>
+
+
+                </section>
+                <section id="type_create_resized">
+                            <input id="type_create_resized-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">type_create_resized</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">oldtype</span>, </span><span class="param"><span class="n">lb</span>, </span><span class="param"><span class="n">extent</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="type_create_resized-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#type_create_resized"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="type_create_resized-78"><a href="#type_create_resized-78"><span class="linenos">78</span></a><span class="k">def</span><span class="w"> </span><span class="nf">type_create_resized</span><span class="p">(</span><span class="n">oldtype</span><span class="p">,</span> <span class="n">lb</span><span class="p">,</span> <span class="n">extent</span><span class="p">):</span>
+</span><span id="type_create_resized-79"><a href="#type_create_resized-79"><span class="linenos">79</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Type_create_resized. Create a datatype</span>
+</span><span id="type_create_resized-80"><a href="#type_create_resized-80"><span class="linenos">80</span></a><span class="sd">    with a new lower bound and extent from an existing datatype.</span>
+</span><span id="type_create_resized-81"><a href="#type_create_resized-81"><span class="linenos">81</span></a><span class="sd">    When creating a new, user-defined datatype using `numpy.dtype`</span>
+</span><span id="type_create_resized-82"><a href="#type_create_resized-82"><span class="linenos">82</span></a><span class="sd">    arg `align` must be set to True. Otherwise user should use this function</span>
+</span><span id="type_create_resized-83"><a href="#type_create_resized-83"><span class="linenos">83</span></a><span class="sd">    with `lb` set to 0 and `extent` set to dtype.itemsize.</span>
+</span><span id="type_create_resized-84"><a href="#type_create_resized-84"><span class="linenos">84</span></a>
+</span><span id="type_create_resized-85"><a href="#type_create_resized-85"><span class="linenos">85</span></a><span class="sd">    Args:</span>
+</span><span id="type_create_resized-86"><a href="#type_create_resized-86"><span class="linenos">86</span></a><span class="sd">        oldtype (MPI_Datatype): input datatype.</span>
+</span><span id="type_create_resized-87"><a href="#type_create_resized-87"><span class="linenos">87</span></a><span class="sd">        lb (int): new lower bound of datatype.</span>
+</span><span id="type_create_resized-88"><a href="#type_create_resized-88"><span class="linenos">88</span></a><span class="sd">        extent (int): new extent of datatype.</span>
+</span><span id="type_create_resized-89"><a href="#type_create_resized-89"><span class="linenos">89</span></a>
+</span><span id="type_create_resized-90"><a href="#type_create_resized-90"><span class="linenos">90</span></a><span class="sd">    Returns:</span>
+</span><span id="type_create_resized-91"><a href="#type_create_resized-91"><span class="linenos">91</span></a><span class="sd">        MPI_Datatype: new resized datatype.</span>
+</span><span id="type_create_resized-92"><a href="#type_create_resized-92"><span class="linenos">92</span></a><span class="sd">    """</span>
+</span><span id="type_create_resized-93"><a href="#type_create_resized-93"><span class="linenos">93</span></a>    <span class="n">mpi_type</span> <span class="o">=</span> <span class="n">oldtype</span><span class="o">.</span><span class="n">Create_resized</span><span class="p">(</span><span class="n">lb</span><span class="p">,</span> <span class="n">extent</span><span class="p">)</span>
+</span><span id="type_create_resized-94"><a href="#type_create_resized-94"><span class="linenos">94</span></a>    <span class="n">dtype</span> <span class="o">=</span> <span class="n">__MPIPY2F_TO_DTYPE</span><span class="p">[</span><span class="n">oldtype</span><span class="o">.</span><span class="n">py2f</span><span class="p">()]</span>
+</span><span id="type_create_resized-95"><a href="#type_create_resized-95"><span class="linenos">95</span></a>    <span class="n">__DTYPE_TO_MPITYPE</span><span class="p">[</span><span class="n">dtype</span><span class="p">]</span> <span class="o">=</span> <span class="n">mpi_type</span>
+</span><span id="type_create_resized-96"><a href="#type_create_resized-96"><span class="linenos">96</span></a>    <span class="n">__MPIPY2F_TO_DTYPE</span><span class="p">[</span><span class="n">mpi_type</span><span class="o">.</span><span class="n">py2f</span><span class="p">()]</span> <span class="o">=</span> <span class="n">dtype</span>
+</span><span id="type_create_resized-97"><a href="#type_create_resized-97"><span class="linenos">97</span></a>    <span class="k">return</span> <span class="n">mpi_type</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Type_create_resized. Create a datatype
+with a new lower bound and extent from an existing datatype.
+When creating a new, user-defined datatype using <code>numpy.dtype</code>
+arg <code>align</code> must be set to True. Otherwise user should use this function
+with <code>lb</code> set to 0 and <code>extent</code> set to dtype.itemsize.</p>
+
+<p>Args:
+    oldtype (MPI_Datatype): input datatype.
+    lb (int): new lower bound of datatype.
+    extent (int): new extent of datatype.</p>
+
+<p>Returns:
+    MPI_Datatype: new resized datatype.</p>
+</div>
+
+
+                </section>
+                <section id="type_create_struct">
+                            <input id="type_create_struct-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">type_create_struct</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">dtype</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="type_create_struct-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#type_create_struct"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="type_create_struct-41"><a href="#type_create_struct-41"><span class="linenos">41</span></a><span class="k">def</span><span class="w"> </span><span class="nf">type_create_struct</span><span class="p">(</span><span class="n">dtype</span><span class="p">):</span>
+</span><span id="type_create_struct-42"><a href="#type_create_struct-42"><span class="linenos">42</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Type_create_struct. Create an MPI datatype</span>
+</span><span id="type_create_struct-43"><a href="#type_create_struct-43"><span class="linenos">43</span></a><span class="sd">    from given numpy.dtype datatype. Doesn't require passing set of `blocklengths`,</span>
+</span><span id="type_create_struct-44"><a href="#type_create_struct-44"><span class="linenos">44</span></a><span class="sd">    `displacements` and `datatypes`.</span>
+</span><span id="type_create_struct-45"><a href="#type_create_struct-45"><span class="linenos">45</span></a>
+</span><span id="type_create_struct-46"><a href="#type_create_struct-46"><span class="linenos">46</span></a><span class="sd">    Args:</span>
+</span><span id="type_create_struct-47"><a href="#type_create_struct-47"><span class="linenos">47</span></a><span class="sd">        dtype (numpy.dtype): input datatype.</span>
+</span><span id="type_create_struct-48"><a href="#type_create_struct-48"><span class="linenos">48</span></a>
+</span><span id="type_create_struct-49"><a href="#type_create_struct-49"><span class="linenos">49</span></a><span class="sd">    Returns:</span>
+</span><span id="type_create_struct-50"><a href="#type_create_struct-50"><span class="linenos">50</span></a><span class="sd">        MPI_Datatype: created datatype.</span>
+</span><span id="type_create_struct-51"><a href="#type_create_struct-51"><span class="linenos">51</span></a><span class="sd">    """</span>
+</span><span id="type_create_struct-52"><a href="#type_create_struct-52"><span class="linenos">52</span></a>    <span class="n">blocklengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dtype</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="type_create_struct-53"><a href="#type_create_struct-53"><span class="linenos">53</span></a>    <span class="n">displacements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dtype</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="type_create_struct-54"><a href="#type_create_struct-54"><span class="linenos">54</span></a>    <span class="n">datatypes</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+</span><span id="type_create_struct-55"><a href="#type_create_struct-55"><span class="linenos">55</span></a>
+</span><span id="type_create_struct-56"><a href="#type_create_struct-56"><span class="linenos">56</span></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dtype</span><span class="o">.</span><span class="n">fields</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+</span><span id="type_create_struct-57"><a href="#type_create_struct-57"><span class="linenos">57</span></a>        <span class="n">size</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="type_create_struct-58"><a href="#type_create_struct-58"><span class="linenos">58</span></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">VoidDType</span><span class="p">):</span>  <span class="c1"># pylint: disable=no-member</span>
+</span><span id="type_create_struct-59"><a href="#type_create_struct-59"><span class="linenos">59</span></a>            <span class="n">field_dtype</span><span class="p">,</span> <span class="n">shape</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">subdtype</span>
+</span><span id="type_create_struct-60"><a href="#type_create_struct-60"><span class="linenos">60</span></a>            <span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+</span><span id="type_create_struct-61"><a href="#type_create_struct-61"><span class="linenos">61</span></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="type_create_struct-62"><a href="#type_create_struct-62"><span class="linenos">62</span></a>            <span class="n">field_dtype</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="type_create_struct-63"><a href="#type_create_struct-63"><span class="linenos">63</span></a>
+</span><span id="type_create_struct-64"><a href="#type_create_struct-64"><span class="linenos">64</span></a>        <span class="n">blocklengths</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">size</span>
+</span><span id="type_create_struct-65"><a href="#type_create_struct-65"><span class="linenos">65</span></a>        <span class="n">displacements</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="type_create_struct-66"><a href="#type_create_struct-66"><span class="linenos">66</span></a>        <span class="n">datatypes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">_MPI4PY_DTYPES</span><span class="p">[</span><span class="n">field_dtype</span><span class="p">]</span>
+</span><span id="type_create_struct-67"><a href="#type_create_struct-67"><span class="linenos">67</span></a>
+</span><span id="type_create_struct-68"><a href="#type_create_struct-68"><span class="linenos">68</span></a>    <span class="n">mpi_type</span> <span class="o">=</span> <span class="n">MPI</span><span class="o">.</span><span class="n">Datatype</span><span class="o">.</span><span class="n">Create_struct</span><span class="p">(</span>
+</span><span id="type_create_struct-69"><a href="#type_create_struct-69"><span class="linenos">69</span></a>        <span class="n">blocklengths</span><span class="o">=</span><span class="n">blocklengths</span><span class="p">,</span> <span class="n">displacements</span><span class="o">=</span><span class="n">displacements</span><span class="p">,</span> <span class="n">datatypes</span><span class="o">=</span><span class="n">datatypes</span>
+</span><span id="type_create_struct-70"><a href="#type_create_struct-70"><span class="linenos">70</span></a>    <span class="p">)</span>
+</span><span id="type_create_struct-71"><a href="#type_create_struct-71"><span class="linenos">71</span></a>
+</span><span id="type_create_struct-72"><a href="#type_create_struct-72"><span class="linenos">72</span></a>    <span class="n">__DTYPE_TO_MPITYPE</span><span class="p">[</span><span class="n">dtype</span><span class="p">]</span> <span class="o">=</span> <span class="n">mpi_type</span>
+</span><span id="type_create_struct-73"><a href="#type_create_struct-73"><span class="linenos">73</span></a>    <span class="n">__MPIPY2F_TO_DTYPE</span><span class="p">[</span><span class="n">mpi_type</span><span class="o">.</span><span class="n">py2f</span><span class="p">()]</span> <span class="o">=</span> <span class="n">dtype</span>
+</span><span id="type_create_struct-74"><a href="#type_create_struct-74"><span class="linenos">74</span></a>
+</span><span id="type_create_struct-75"><a href="#type_create_struct-75"><span class="linenos">75</span></a>    <span class="k">return</span> <span class="n">mpi_type</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Type_create_struct. Create an MPI datatype
+from given numpy.dtype datatype. Doesn't require passing set of <code>blocklengths</code>,
+<code>displacements</code> and <code>datatypes</code>.</p>
+
+<p>Args:
+    dtype (numpy.dtype): input datatype.</p>
+
+<p>Returns:
+    MPI_Datatype: created datatype.</p>
+</div>
+
+
+                </section>
+                <section id="type_free">
+                            <input id="type_free-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">type_free</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">dtype</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="type_free-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#type_free"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="type_free-104"><a href="#type_free-104"><span class="linenos">104</span></a><span class="k">def</span><span class="w"> </span><span class="nf">type_free</span><span class="p">(</span><span class="n">dtype</span><span class="p">):</span>
+</span><span id="type_free-105"><a href="#type_free-105"><span class="linenos">105</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Type_free. Frees the datatype.</span>
+</span><span id="type_free-106"><a href="#type_free-106"><span class="linenos">106</span></a>
+</span><span id="type_free-107"><a href="#type_free-107"><span class="linenos">107</span></a><span class="sd">    Args:</span>
+</span><span id="type_free-108"><a href="#type_free-108"><span class="linenos">108</span></a><span class="sd">        dtype (MPI_Datatype): datatype that is freed</span>
+</span><span id="type_free-109"><a href="#type_free-109"><span class="linenos">109</span></a>
+</span><span id="type_free-110"><a href="#type_free-110"><span class="linenos">110</span></a><span class="sd">    Returns:</span>
+</span><span id="type_free-111"><a href="#type_free-111"><span class="linenos">111</span></a><span class="sd">        None</span>
+</span><span id="type_free-112"><a href="#type_free-112"><span class="linenos">112</span></a><span class="sd">    """</span>
+</span><span id="type_free-113"><a href="#type_free-113"><span class="linenos">113</span></a>    <span class="n">dtype</span><span class="o">.</span><span class="n">Free</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Type_free. Frees the datatype.</p>
+
+<p>Args:
+    dtype (MPI_Datatype): datatype that is freed</p>
+
+<p>Returns:
+    None</p>
+</div>
+
+
+                </section>
+                <section id="error_class">
+                            <input id="error_class-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">error_class</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">error_code</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="error_class-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#error_class"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="error_class-16"><a href="#error_class-16"><span class="linenos">16</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="error_class-17"><a href="#error_class-17"><span class="linenos">17</span></a><span class="k">def</span><span class="w"> </span><span class="nf">error_class</span><span class="p">(</span><span class="n">error_code</span><span class="p">):</span>
+</span><span id="error_class-18"><a href="#error_class-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="error_class-19"><a href="#error_class-19"><span class="linenos">19</span></a><span class="sd">    Wrapper for MPI_Error_class()</span>
+</span><span id="error_class-20"><a href="#error_class-20"><span class="linenos">20</span></a>
+</span><span id="error_class-21"><a href="#error_class-21"><span class="linenos">21</span></a><span class="sd">    Returns `-1` if `error_code` is invalid.</span>
+</span><span id="error_class-22"><a href="#error_class-22"><span class="linenos">22</span></a><span class="sd">    """</span>
+</span><span id="error_class-23"><a href="#error_class-23"><span class="linenos">23</span></a>    <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="error_class-24"><a href="#error_class-24"><span class="linenos">24</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Error_class</span><span class="p">(</span><span class="n">error_code</span><span class="p">,</span> <span class="n">value</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="error_class-25"><a href="#error_class-25"><span class="linenos">25</span></a>
+</span><span id="error_class-26"><a href="#error_class-26"><span class="linenos">26</span></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="error_class-27"><a href="#error_class-27"><span class="linenos">27</span></a>        <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+</span><span id="error_class-28"><a href="#error_class-28"><span class="linenos">28</span></a>
+</span><span id="error_class-29"><a href="#error_class-29"><span class="linenos">29</span></a>    <span class="k">return</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Error_class()</p>
+
+<p>Returns <code>-1</code> if <code>error_code</code> is invalid.</p>
+</div>
+
+
+                </section>
+                <section id="initialized">
+                            <input id="initialized-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">initialized</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="initialized-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#initialized"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="initialized-16"><a href="#initialized-16"><span class="linenos">16</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="initialized-17"><a href="#initialized-17"><span class="linenos">17</span></a><span class="k">def</span><span class="w"> </span><span class="nf">initialized</span><span class="p">():</span>
+</span><span id="initialized-18"><a href="#initialized-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Initialized()"""</span>
+</span><span id="initialized-19"><a href="#initialized-19"><span class="linenos">19</span></a>    <span class="n">flag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">1</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="initialized-20"><a href="#initialized-20"><span class="linenos">20</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Initialized</span><span class="p">(</span><span class="n">flag</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="initialized-21"><a href="#initialized-21"><span class="linenos">21</span></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="initialized-22"><a href="#initialized-22"><span class="linenos">22</span></a>        <span class="k">return</span> <span class="kc">False</span>
+</span><span id="initialized-23"><a href="#initialized-23"><span class="linenos">23</span></a>    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flag</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Initialized()</p>
+</div>
+
+
+                </section>
+                <section id="irecv">
+                            <input id="irecv-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">irecv</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">data</span>, </span><span class="param"><span class="n">source</span><span class="o">=-</span><span class="mi">2</span>, </span><span class="param"><span class="n">tag</span><span class="o">=-</span><span class="mi">1</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="irecv-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#irecv"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="irecv-20"><a href="#irecv-20"><span class="linenos">20</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="irecv-21"><a href="#irecv-21"><span class="linenos">21</span></a><span class="k">def</span><span class="w"> </span><span class="nf">irecv</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">ANY_SOURCE</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">ANY_TAG</span><span class="p">):</span>
+</span><span id="irecv-22"><a href="#irecv-22"><span class="linenos">22</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Irecv (only handles contiguous arrays, at least for now).</span>
+</span><span id="irecv-23"><a href="#irecv-23"><span class="linenos">23</span></a><span class="sd">    If successful (i.e. result is MPI_SUCCESS), returns c-style pointer to valid</span>
+</span><span id="irecv-24"><a href="#irecv-24"><span class="linenos">24</span></a><span class="sd">    MPI_Request handle that may be used with appropriate wait and test functions."""</span>
+</span><span id="irecv-25"><a href="#irecv-25"><span class="linenos">25</span></a>
+</span><span id="irecv-26"><a href="#irecv-26"><span class="linenos">26</span></a>    <span class="k">assert</span> <span class="n">data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="irecv-27"><a href="#irecv-27"><span class="linenos">27</span></a>
+</span><span id="irecv-28"><a href="#irecv-28"><span class="linenos">28</span></a>    <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">_allocate_numpy_array_of_request_handles</span><span class="p">()</span>
+</span><span id="irecv-29"><a href="#irecv-29"><span class="linenos">29</span></a>
+</span><span id="irecv-30"><a href="#irecv-30"><span class="linenos">30</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Irecv</span><span class="p">(</span>
+</span><span id="irecv-31"><a href="#irecv-31"><span class="linenos">31</span></a>        <span class="n">data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="irecv-32"><a href="#irecv-32"><span class="linenos">32</span></a>        <span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="irecv-33"><a href="#irecv-33"><span class="linenos">33</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">data</span><span class="p">),</span>
+</span><span id="irecv-34"><a href="#irecv-34"><span class="linenos">34</span></a>        <span class="n">source</span><span class="p">,</span>
+</span><span id="irecv-35"><a href="#irecv-35"><span class="linenos">35</span></a>        <span class="n">tag</span><span class="p">,</span>
+</span><span id="irecv-36"><a href="#irecv-36"><span class="linenos">36</span></a>        <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="irecv-37"><a href="#irecv-37"><span class="linenos">37</span></a>        <span class="n">request_buffer</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="irecv-38"><a href="#irecv-38"><span class="linenos">38</span></a>    <span class="p">)</span>
+</span><span id="irecv-39"><a href="#irecv-39"><span class="linenos">39</span></a>
+</span><span id="irecv-40"><a href="#irecv-40"><span class="linenos">40</span></a>    <span class="k">return</span> <span class="n">status</span><span class="p">,</span> <span class="n">request_buffer</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Irecv (only handles contiguous arrays, at least for now).
+If successful (i.e. result is MPI_SUCCESS), returns c-style pointer to valid
+MPI_Request handle that may be used with appropriate wait and test functions.</p>
+</div>
+
+
+                </section>
+                <section id="isend">
+                            <input id="isend-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit</div>
+
+        <span class="def">def</span>
+        <span class="name">isend</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">data</span>, </span><span class="param"><span class="n">dest</span>, </span><span class="param"><span class="n">tag</span><span class="o">=</span><span class="mi">0</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="isend-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#isend"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="isend-20"><a href="#isend-20"><span class="linenos">20</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span>
+</span><span id="isend-21"><a href="#isend-21"><span class="linenos">21</span></a><span class="k">def</span><span class="w"> </span><span class="nf">isend</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="isend-22"><a href="#isend-22"><span class="linenos">22</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Send. If successful (i.e. result is MPI_SUCCESS),</span>
+</span><span id="isend-23"><a href="#isend-23"><span class="linenos">23</span></a><span class="sd">    returns c-style pointer to valid MPI_Request handle that may be used</span>
+</span><span id="isend-24"><a href="#isend-24"><span class="linenos">24</span></a><span class="sd">    with appropriate wait and test functions. Mimicking `mpi4py`, default</span>
+</span><span id="isend-25"><a href="#isend-25"><span class="linenos">25</span></a><span class="sd">    value for `tag` is set to zero.</span>
+</span><span id="isend-26"><a href="#isend-26"><span class="linenos">26</span></a><span class="sd">    """</span>
+</span><span id="isend-27"><a href="#isend-27"><span class="linenos">27</span></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span id="isend-28"><a href="#isend-28"><span class="linenos">28</span></a>
+</span><span id="isend-29"><a href="#isend-29"><span class="linenos">29</span></a>    <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">_allocate_numpy_array_of_request_handles</span><span class="p">()</span>
+</span><span id="isend-30"><a href="#isend-30"><span class="linenos">30</span></a>
+</span><span id="isend-31"><a href="#isend-31"><span class="linenos">31</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Isend</span><span class="p">(</span>
+</span><span id="isend-32"><a href="#isend-32"><span class="linenos">32</span></a>        <span class="n">data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="isend-33"><a href="#isend-33"><span class="linenos">33</span></a>        <span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="isend-34"><a href="#isend-34"><span class="linenos">34</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">data</span><span class="p">),</span>
+</span><span id="isend-35"><a href="#isend-35"><span class="linenos">35</span></a>        <span class="n">dest</span><span class="p">,</span>
+</span><span id="isend-36"><a href="#isend-36"><span class="linenos">36</span></a>        <span class="n">tag</span><span class="p">,</span>
+</span><span id="isend-37"><a href="#isend-37"><span class="linenos">37</span></a>        <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="isend-38"><a href="#isend-38"><span class="linenos">38</span></a>        <span class="n">request_buffer</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="isend-39"><a href="#isend-39"><span class="linenos">39</span></a>    <span class="p">)</span>
+</span><span id="isend-40"><a href="#isend-40"><span class="linenos">40</span></a>
+</span><span id="isend-41"><a href="#isend-41"><span class="linenos">41</span></a>    <span class="k">return</span> <span class="n">status</span><span class="p">,</span> <span class="n">request_buffer</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Send. If successful (i.e. result is MPI_SUCCESS),
+returns c-style pointer to valid MPI_Request handle that may be used
+with appropriate wait and test functions. Mimicking <code>mpi4py</code>, default
+value for <code>tag</code> is set to zero.</p>
+</div>
+
+
+                </section>
+                <section id="Operator">
+                            <input id="Operator-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">Operator</span><wbr>(<span class="base">enum.IntEnum</span>):
+
+                <label class="view-source-button" for="Operator-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Operator"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Operator-9"><a href="#Operator-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Operator</span><span class="p">(</span><span class="n">IntEnum</span><span class="p">):</span>
+</span><span id="Operator-10"><a href="#Operator-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""collection of operators that MPI supports"""</span>
+</span><span id="Operator-11"><a href="#Operator-11"><span class="linenos">11</span></a>
+</span><span id="Operator-12"><a href="#Operator-12"><span class="linenos">12</span></a>    <span class="c1"># pylint: disable=protected-access</span>
+</span><span id="Operator-13"><a href="#Operator-13"><span class="linenos">13</span></a>    <span class="n">MAX</span> <span class="o">=</span> <span class="n">MPI</span><span class="o">.</span><span class="n">_addressof</span><span class="p">(</span><span class="n">MPI</span><span class="o">.</span><span class="n">MAX</span><span class="p">)</span>
+</span><span id="Operator-14"><a href="#Operator-14"><span class="linenos">14</span></a>    <span class="n">MIN</span> <span class="o">=</span> <span class="n">MPI</span><span class="o">.</span><span class="n">_addressof</span><span class="p">(</span><span class="n">MPI</span><span class="o">.</span><span class="n">MIN</span><span class="p">)</span>
+</span><span id="Operator-15"><a href="#Operator-15"><span class="linenos">15</span></a>    <span class="n">SUM</span> <span class="o">=</span> <span class="n">MPI</span><span class="o">.</span><span class="n">_addressof</span><span class="p">(</span><span class="n">MPI</span><span class="o">.</span><span class="n">SUM</span><span class="p">)</span>
+</span><span id="Operator-16"><a href="#Operator-16"><span class="linenos">16</span></a>    <span class="c1"># pylint: enable=protected-access</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>collection of operators that MPI supports</p>
+</div>
+
+
+                            <div id="Operator.MAX" class="classattr">
+                                <div class="attr variable">
+            <span class="name">MAX</span>        =
+<span class="default_value">&lt;<a href="#Operator.MAX">Operator.MAX</a>: 137656604317824&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Operator.MAX"></a>
+    
+    
+
+                            </div>
+                            <div id="Operator.MIN" class="classattr">
+                                <div class="attr variable">
+            <span class="name">MIN</span>        =
+<span class="default_value">&lt;<a href="#Operator.MIN">Operator.MIN</a>: 137656604317888&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Operator.MIN"></a>
+    
+    
+
+                            </div>
+                            <div id="Operator.SUM" class="classattr">
+                                <div class="attr variable">
+            <span class="name">SUM</span>        =
+<span class="default_value">&lt;<a href="#Operator.SUM">Operator.SUM</a>: 137656604317952&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Operator.SUM"></a>
+    
+    
+
+                            </div>
+                </section>
+                <section id="query_thread">
+                            <input id="query_thread-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">query_thread</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="query_thread-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#query_thread"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="query_thread-16"><a href="#query_thread-16"><span class="linenos">16</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="query_thread-17"><a href="#query_thread-17"><span class="linenos">17</span></a><span class="k">def</span><span class="w"> </span><span class="nf">query_thread</span><span class="p">():</span>
+</span><span id="query_thread-18"><a href="#query_thread-18"><span class="linenos">18</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Query_thread()"""</span>
+</span><span id="query_thread-19"><a href="#query_thread-19"><span class="linenos">19</span></a>    <span class="n">provided</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="query_thread-20"><a href="#query_thread-20"><span class="linenos">20</span></a>    <span class="n">_</span> <span class="o">=</span> <span class="n">_MPI_Query_thread</span><span class="p">(</span><span class="n">provided</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="query_thread-21"><a href="#query_thread-21"><span class="linenos">21</span></a>    <span class="k">return</span> <span class="n">provided</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Query_thread()</p>
+</div>
+
+
+                </section>
+                <section id="rank">
+                            <input id="rank-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">rank</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="rank-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#rank"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="rank-17"><a href="#rank-17"><span class="linenos">17</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="rank-18"><a href="#rank-18"><span class="linenos">18</span></a><span class="k">def</span><span class="w"> </span><span class="nf">rank</span><span class="p">():</span>
+</span><span id="rank-19"><a href="#rank-19"><span class="linenos">19</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Comm_rank(), in case of failure returns 0"""</span>
+</span><span id="rank-20"><a href="#rank-20"><span class="linenos">20</span></a>    <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="rank-21"><a href="#rank-21"><span class="linenos">21</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Comm_rank</span><span class="p">(</span><span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span> <span class="n">value</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="rank-22"><a href="#rank-22"><span class="linenos">22</span></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="rank-23"><a href="#rank-23"><span class="linenos">23</span></a>        <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="rank-24"><a href="#rank-24"><span class="linenos">24</span></a>    <span class="k">return</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Comm_rank(), in case of failure returns 0</p>
+</div>
+
+
+                </section>
+                <section id="recv">
+                            <input id="recv-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">recv</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">data</span>, </span><span class="param"><span class="n">source</span><span class="o">=-</span><span class="mi">2</span>, </span><span class="param"><span class="n">tag</span><span class="o">=-</span><span class="mi">1</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="recv-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#recv"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="recv-64"><a href="#recv-64"><span class="linenos">64</span></a><span class="k">def</span><span class="w"> </span><span class="nf">recv</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">ANY_SOURCE</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">ANY_TAG</span><span class="p">):</span>
+</span><span id="recv-65"><a href="#recv-65"><span class="linenos">65</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Recv. Returns integer status code (`0` indicates `MPI_SUCCESS`).</span>
+</span><span id="recv-66"><a href="#recv-66"><span class="linenos">66</span></a><span class="sd">    The default value for `source` is set to `ANY_SOURCE`; `tag` to `ANY_TAG` as in mpi4py.</span>
+</span><span id="recv-67"><a href="#recv-67"><span class="linenos">67</span></a><span class="sd">    Both built-in MPI datatypes, as well as custom datatypes defined in</span>
+</span><span id="recv-68"><a href="#recv-68"><span class="linenos">68</span></a><span class="sd">    user code are supported; transfers of custom-type data are done</span>
+</span><span id="recv-69"><a href="#recv-69"><span class="linenos">69</span></a><span class="sd">    byte-by-byte in JIT-compiled code, without datatype consistency checks,</span>
+</span><span id="recv-70"><a href="#recv-70"><span class="linenos">70</span></a><span class="sd">    while in pure-Python calling scopes, the mpi4py's `Recv()` function is</span>
+</span><span id="recv-71"><a href="#recv-71"><span class="linenos">71</span></a><span class="sd">    called in order to perform type checks.</span>
+</span><span id="recv-72"><a href="#recv-72"><span class="linenos">72</span></a><span class="sd">    """</span>
+</span><span id="recv-73"><a href="#recv-73"><span class="linenos">73</span></a>
+</span><span id="recv-74"><a href="#recv-74"><span class="linenos">74</span></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">isbuiltin</span><span class="p">:</span>
+</span><span id="recv-75"><a href="#recv-75"><span class="linenos">75</span></a>        <span class="k">return</span> <span class="n">__recv</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+</span><span id="recv-76"><a href="#recv-76"><span class="linenos">76</span></a>
+</span><span id="recv-77"><a href="#recv-77"><span class="linenos">77</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="recv-78"><a href="#recv-78"><span class="linenos">78</span></a>        <span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">Recv</span><span class="p">(</span>
+</span><span id="recv-79"><a href="#recv-79"><span class="linenos">79</span></a>            <span class="p">[</span>
+</span><span id="recv-80"><a href="#recv-80"><span class="linenos">80</span></a>                <span class="n">data</span><span class="p">,</span>
+</span><span id="recv-81"><a href="#recv-81"><span class="linenos">81</span></a>                <span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="recv-82"><a href="#recv-82"><span class="linenos">82</span></a>                <span class="n">_dtype_to_mpitype</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+</span><span id="recv-83"><a href="#recv-83"><span class="linenos">83</span></a>            <span class="p">],</span>
+</span><span id="recv-84"><a href="#recv-84"><span class="linenos">84</span></a>            <span class="n">source</span><span class="p">,</span>
+</span><span id="recv-85"><a href="#recv-85"><span class="linenos">85</span></a>            <span class="n">tag</span><span class="p">,</span>
+</span><span id="recv-86"><a href="#recv-86"><span class="linenos">86</span></a>        <span class="p">)</span>
+</span><span id="recv-87"><a href="#recv-87"><span class="linenos">87</span></a>        <span class="k">return</span> <span class="n">MPI</span><span class="o">.</span><span class="n">SUCCESS</span>
+</span><span id="recv-88"><a href="#recv-88"><span class="linenos">88</span></a>    <span class="k">except</span> <span class="n">MPI</span><span class="o">.</span><span class="n">Exception</span> <span class="k">as</span> <span class="n">exception</span><span class="p">:</span>
+</span><span id="recv-89"><a href="#recv-89"><span class="linenos">89</span></a>        <span class="k">return</span> <span class="n">exception</span><span class="o">.</span><span class="n">error_code</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Recv. Returns integer status code (<code>0</code> indicates <code>MPI_SUCCESS</code>).
+The default value for <code>source</code> is set to <code>ANY_SOURCE</code>; <code>tag</code> to <code>ANY_TAG</code> as in mpi4py.
+Both built-in MPI datatypes, as well as custom datatypes defined in
+user code are supported; transfers of custom-type data are done
+byte-by-byte in JIT-compiled code, without datatype consistency checks,
+while in pure-Python calling scopes, the mpi4py's <code>Recv()</code> function is
+called in order to perform type checks.</p>
+</div>
+
+
+                </section>
+                <section id="reduce">
+                            <input id="reduce-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">reduce</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">sendobj</span>, </span><span class="param"><span class="n">recvobj</span>, </span><span class="param"><span class="n">operator</span>, </span><span class="param"><span class="n">root</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="reduce-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#reduce"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="reduce-27"><a href="#reduce-27"><span class="linenos">27</span></a><span class="k">def</span><span class="w"> </span><span class="nf">reduce</span><span class="p">(</span><span class="n">sendobj</span><span class="p">,</span> <span class="n">recvobj</span><span class="p">,</span> <span class="n">operator</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>  <span class="c1"># pylint: disable=unused-argument</span>
+</span><span id="reduce-28"><a href="#reduce-28"><span class="linenos">28</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Reduce</span>
+</span><span id="reduce-29"><a href="#reduce-29"><span class="linenos">29</span></a><span class="sd">    Note that complex datatypes and user-defined functions are not properly supported.</span>
+</span><span id="reduce-30"><a href="#reduce-30"><span class="linenos">30</span></a><span class="sd">    Returns integer status code (0 == MPI_SUCCESS)</span>
+</span><span id="reduce-31"><a href="#reduce-31"><span class="linenos">31</span></a><span class="sd">    """</span>
+</span><span id="reduce-32"><a href="#reduce-32"><span class="linenos">32</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sendobj</span><span class="p">,</span> <span class="n">Number</span><span class="p">):</span>
+</span><span id="reduce-33"><a href="#reduce-33"><span class="linenos">33</span></a>        <span class="c1"># reduce a single number</span>
+</span><span id="reduce-34"><a href="#reduce-34"><span class="linenos">34</span></a>        <span class="n">sendobj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">sendobj</span><span class="p">])</span>
+</span><span id="reduce-35"><a href="#reduce-35"><span class="linenos">35</span></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Reduce</span><span class="p">(</span>
+</span><span id="reduce-36"><a href="#reduce-36"><span class="linenos">36</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="reduce-37"><a href="#reduce-37"><span class="linenos">37</span></a>            <span class="n">recvobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="reduce-38"><a href="#reduce-38"><span class="linenos">38</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="reduce-39"><a href="#reduce-39"><span class="linenos">39</span></a>            <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">sendobj</span><span class="p">),</span>
+</span><span id="reduce-40"><a href="#reduce-40"><span class="linenos">40</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">operator</span><span class="p">),</span>
+</span><span id="reduce-41"><a href="#reduce-41"><span class="linenos">41</span></a>            <span class="n">root</span><span class="p">,</span>
+</span><span id="reduce-42"><a href="#reduce-42"><span class="linenos">42</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="reduce-43"><a href="#reduce-43"><span class="linenos">43</span></a>        <span class="p">)</span>
+</span><span id="reduce-44"><a href="#reduce-44"><span class="linenos">44</span></a>
+</span><span id="reduce-45"><a href="#reduce-45"><span class="linenos">45</span></a>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sendobj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="reduce-46"><a href="#reduce-46"><span class="linenos">46</span></a>        <span class="c1"># reduce an array</span>
+</span><span id="reduce-47"><a href="#reduce-47"><span class="linenos">47</span></a>        <span class="n">sendobj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">sendobj</span><span class="p">)</span>
+</span><span id="reduce-48"><a href="#reduce-48"><span class="linenos">48</span></a>        <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Reduce</span><span class="p">(</span>
+</span><span id="reduce-49"><a href="#reduce-49"><span class="linenos">49</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="reduce-50"><a href="#reduce-50"><span class="linenos">50</span></a>            <span class="n">recvobj</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="reduce-51"><a href="#reduce-51"><span class="linenos">51</span></a>            <span class="n">sendobj</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="reduce-52"><a href="#reduce-52"><span class="linenos">52</span></a>            <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">sendobj</span><span class="p">),</span>
+</span><span id="reduce-53"><a href="#reduce-53"><span class="linenos">53</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">operator</span><span class="p">),</span>
+</span><span id="reduce-54"><a href="#reduce-54"><span class="linenos">54</span></a>            <span class="n">root</span><span class="p">,</span>
+</span><span id="reduce-55"><a href="#reduce-55"><span class="linenos">55</span></a>            <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="reduce-56"><a href="#reduce-56"><span class="linenos">56</span></a>        <span class="p">)</span>
+</span><span id="reduce-57"><a href="#reduce-57"><span class="linenos">57</span></a>
+</span><span id="reduce-58"><a href="#reduce-58"><span class="linenos">58</span></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="reduce-59"><a href="#reduce-59"><span class="linenos">59</span></a>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type </span><span class="si">{</span><span class="n">sendobj</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="reduce-60"><a href="#reduce-60"><span class="linenos">60</span></a>
+</span><span id="reduce-61"><a href="#reduce-61"><span class="linenos">61</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Reduce
+Note that complex datatypes and user-defined functions are not properly supported.
+Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="test">
+                            <input id="test-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit</div>
+
+        <span class="def">def</span>
+        <span class="name">test</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">request</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="test-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#test"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="test-174"><a href="#test-174"><span class="linenos">174</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span>
+</span><span id="test-175"><a href="#test-175"><span class="linenos">175</span></a><span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+</span><span id="test-176"><a href="#test-176"><span class="linenos">176</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Test. Returns tuple containing both status and boolean</span>
+</span><span id="test-177"><a href="#test-177"><span class="linenos">177</span></a><span class="sd">    flag that indicates whether given request is completed. Status is currently</span>
+</span><span id="test-178"><a href="#test-178"><span class="linenos">178</span></a><span class="sd">    not handled. Requires 'request' parameter to be a c-style pointer to</span>
+</span><span id="test-179"><a href="#test-179"><span class="linenos">179</span></a><span class="sd">    MPI_Request (such as returned by 'isend'/'irecv').</span>
+</span><span id="test-180"><a href="#test-180"><span class="linenos">180</span></a>
+</span><span id="test-181"><a href="#test-181"><span class="linenos">181</span></a><span class="sd">    Uninitialized contents of 'request' (e.g., from numpy.empty()) may</span>
+</span><span id="test-182"><a href="#test-182"><span class="linenos">182</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="test-183"><a href="#test-183"><span class="linenos">183</span></a><span class="sd">    """</span>
+</span><span id="test-184"><a href="#test-184"><span class="linenos">184</span></a>
+</span><span id="test-185"><a href="#test-185"><span class="linenos">185</span></a>    <span class="n">status_buffer</span> <span class="o">=</span> <span class="n">create_status_buffer</span><span class="p">()</span>
+</span><span id="test-186"><a href="#test-186"><span class="linenos">186</span></a>    <span class="n">flag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="test-187"><a href="#test-187"><span class="linenos">187</span></a>
+</span><span id="test-188"><a href="#test-188"><span class="linenos">188</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Test</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">flag</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status_buffer</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="test-189"><a href="#test-189"><span class="linenos">189</span></a>
+</span><span id="test-190"><a href="#test-190"><span class="linenos">190</span></a>    <span class="k">return</span> <span class="n">status</span><span class="p">,</span> <span class="n">flag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Test. Returns tuple containing both status and boolean
+flag that indicates whether given request is completed. Status is currently
+not handled. Requires 'request' parameter to be a c-style pointer to
+MPI_Request (such as returned by 'isend'/'irecv').</p>
+
+<p>Uninitialized contents of 'request' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="testall">
+                            <input id="testall-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">testall</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">requests</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="testall-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#testall"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="testall-214"><a href="#testall-214"><span class="linenos">214</span></a><span class="k">def</span><span class="w"> </span><span class="nf">testall</span><span class="p">(</span><span class="n">requests</span><span class="p">):</span>
+</span><span id="testall-215"><a href="#testall-215"><span class="linenos">215</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Testall. Returns tuple containing both status and boolean</span>
+</span><span id="testall-216"><a href="#testall-216"><span class="linenos">216</span></a><span class="sd">    flag that indicates whether given request is completed. Status is currently</span>
+</span><span id="testall-217"><a href="#testall-217"><span class="linenos">217</span></a><span class="sd">    not handled. Requires 'requests' parameter to be an array or tuple of</span>
+</span><span id="testall-218"><a href="#testall-218"><span class="linenos">218</span></a><span class="sd">    MPI_Request objects.</span>
+</span><span id="testall-219"><a href="#testall-219"><span class="linenos">219</span></a>
+</span><span id="testall-220"><a href="#testall-220"><span class="linenos">220</span></a><span class="sd">    Uninitialized contents of 'requests' (e.g., from numpy.empty()) may</span>
+</span><span id="testall-221"><a href="#testall-221"><span class="linenos">221</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="testall-222"><a href="#testall-222"><span class="linenos">222</span></a><span class="sd">    """</span>
+</span><span id="testall-223"><a href="#testall-223"><span class="linenos">223</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="testall-224"><a href="#testall-224"><span class="linenos">224</span></a>        <span class="k">return</span> <span class="n">_testall_array_impl</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="testall-225"><a href="#testall-225"><span class="linenos">225</span></a>
+</span><span id="testall-226"><a href="#testall-226"><span class="linenos">226</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+</span><span id="testall-227"><a href="#testall-227"><span class="linenos">227</span></a>        <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="testall-228"><a href="#testall-228"><span class="linenos">228</span></a>        <span class="k">return</span> <span class="n">_testall_array_impl</span><span class="p">(</span><span class="n">request_buffer</span><span class="p">)</span>
+</span><span id="testall-229"><a href="#testall-229"><span class="linenos">229</span></a>
+</span><span id="testall-230"><a href="#testall-230"><span class="linenos">230</span></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Invalid type for array of MPI_Request objects"</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Testall. Returns tuple containing both status and boolean
+flag that indicates whether given request is completed. Status is currently
+not handled. Requires 'requests' parameter to be an array or tuple of
+MPI_Request objects.</p>
+
+<p>Uninitialized contents of 'requests' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="testany">
+                            <input id="testany-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">testany</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">requests</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="testany-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#testany"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="testany-283"><a href="#testany-283"><span class="linenos">283</span></a><span class="k">def</span><span class="w"> </span><span class="nf">testany</span><span class="p">(</span><span class="n">requests</span><span class="p">):</span>
+</span><span id="testany-284"><a href="#testany-284"><span class="linenos">284</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Testany. Returns tuple containing status, boolean flag</span>
+</span><span id="testany-285"><a href="#testany-285"><span class="linenos">285</span></a><span class="sd">    that indicates whether any of requests is completed, and index of request</span>
+</span><span id="testany-286"><a href="#testany-286"><span class="linenos">286</span></a><span class="sd">    that is guaranteed to be completed. Requires 'requests' parameter to be an</span>
+</span><span id="testany-287"><a href="#testany-287"><span class="linenos">287</span></a><span class="sd">    array or tuple of MPI_Request objects.</span>
+</span><span id="testany-288"><a href="#testany-288"><span class="linenos">288</span></a>
+</span><span id="testany-289"><a href="#testany-289"><span class="linenos">289</span></a><span class="sd">    Uninitialized contents of 'requests' (e.g., from numpy.empty()) may</span>
+</span><span id="testany-290"><a href="#testany-290"><span class="linenos">290</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="testany-291"><a href="#testany-291"><span class="linenos">291</span></a><span class="sd">    """</span>
+</span><span id="testany-292"><a href="#testany-292"><span class="linenos">292</span></a>
+</span><span id="testany-293"><a href="#testany-293"><span class="linenos">293</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="testany-294"><a href="#testany-294"><span class="linenos">294</span></a>        <span class="k">return</span> <span class="n">_testany_array_impl</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="testany-295"><a href="#testany-295"><span class="linenos">295</span></a>
+</span><span id="testany-296"><a href="#testany-296"><span class="linenos">296</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+</span><span id="testany-297"><a href="#testany-297"><span class="linenos">297</span></a>        <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="testany-298"><a href="#testany-298"><span class="linenos">298</span></a>        <span class="k">return</span> <span class="n">_testany_array_impl</span><span class="p">(</span><span class="n">request_buffer</span><span class="p">)</span>
+</span><span id="testany-299"><a href="#testany-299"><span class="linenos">299</span></a>
+</span><span id="testany-300"><a href="#testany-300"><span class="linenos">300</span></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Invalid type for array of MPI_Request objects"</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Testany. Returns tuple containing status, boolean flag
+that indicates whether any of requests is completed, and index of request
+that is guaranteed to be completed. Requires 'requests' parameter to be an
+array or tuple of MPI_Request objects.</p>
+
+<p>Uninitialized contents of 'requests' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="wait">
+                            <input id="wait-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit</div>
+
+        <span class="def">def</span>
+        <span class="name">wait</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">request</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="wait-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#wait"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="wait-33"><a href="#wait-33"><span class="linenos">33</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span>
+</span><span id="wait-34"><a href="#wait-34"><span class="linenos">34</span></a><span class="k">def</span><span class="w"> </span><span class="nf">wait</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+</span><span id="wait-35"><a href="#wait-35"><span class="linenos">35</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Wait. Returns integer status code (0 == MPI_SUCCESS).</span>
+</span><span id="wait-36"><a href="#wait-36"><span class="linenos">36</span></a><span class="sd">    Status is currently not handled. Requires 'request' parameter to be a</span>
+</span><span id="wait-37"><a href="#wait-37"><span class="linenos">37</span></a><span class="sd">    c-style pointer to MPI_Request (such as returned by 'isend'/'irecv').</span>
+</span><span id="wait-38"><a href="#wait-38"><span class="linenos">38</span></a>
+</span><span id="wait-39"><a href="#wait-39"><span class="linenos">39</span></a><span class="sd">    Uninitialized contents of 'request' (e.g., from numpy.empty()) may</span>
+</span><span id="wait-40"><a href="#wait-40"><span class="linenos">40</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="wait-41"><a href="#wait-41"><span class="linenos">41</span></a><span class="sd">    """</span>
+</span><span id="wait-42"><a href="#wait-42"><span class="linenos">42</span></a>
+</span><span id="wait-43"><a href="#wait-43"><span class="linenos">43</span></a>    <span class="n">status_buffer</span> <span class="o">=</span> <span class="n">create_status_buffer</span><span class="p">()</span>
+</span><span id="wait-44"><a href="#wait-44"><span class="linenos">44</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Wait</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status_buffer</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="wait-45"><a href="#wait-45"><span class="linenos">45</span></a>
+</span><span id="wait-46"><a href="#wait-46"><span class="linenos">46</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Wait. Returns integer status code (0 == MPI_SUCCESS).
+Status is currently not handled. Requires 'request' parameter to be a
+c-style pointer to MPI_Request (such as returned by 'isend'/'irecv').</p>
+
+<p>Uninitialized contents of 'request' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="waitall">
+                            <input id="waitall-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">waitall</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">requests</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="waitall-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#waitall"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="waitall-67"><a href="#waitall-67"><span class="linenos">67</span></a><span class="k">def</span><span class="w"> </span><span class="nf">waitall</span><span class="p">(</span><span class="n">requests</span><span class="p">):</span>
+</span><span id="waitall-68"><a href="#waitall-68"><span class="linenos">68</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Waitall. Returns integer status code (0 == MPI_SUCCESS).</span>
+</span><span id="waitall-69"><a href="#waitall-69"><span class="linenos">69</span></a><span class="sd">    Status is currently not handled. Requires 'requests' parameter to be an</span>
+</span><span id="waitall-70"><a href="#waitall-70"><span class="linenos">70</span></a><span class="sd">    array or tuple of MPI_Request objects.</span>
+</span><span id="waitall-71"><a href="#waitall-71"><span class="linenos">71</span></a>
+</span><span id="waitall-72"><a href="#waitall-72"><span class="linenos">72</span></a><span class="sd">    Uninitialized contents of 'requests' (e.g., from numpy.empty()) may</span>
+</span><span id="waitall-73"><a href="#waitall-73"><span class="linenos">73</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="waitall-74"><a href="#waitall-74"><span class="linenos">74</span></a><span class="sd">    """</span>
+</span><span id="waitall-75"><a href="#waitall-75"><span class="linenos">75</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="waitall-76"><a href="#waitall-76"><span class="linenos">76</span></a>        <span class="k">return</span> <span class="n">_waitall_array_impl</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="waitall-77"><a href="#waitall-77"><span class="linenos">77</span></a>
+</span><span id="waitall-78"><a href="#waitall-78"><span class="linenos">78</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+</span><span id="waitall-79"><a href="#waitall-79"><span class="linenos">79</span></a>        <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="waitall-80"><a href="#waitall-80"><span class="linenos">80</span></a>        <span class="k">return</span> <span class="n">_waitall_array_impl</span><span class="p">(</span><span class="n">request_buffer</span><span class="p">)</span>
+</span><span id="waitall-81"><a href="#waitall-81"><span class="linenos">81</span></a>
+</span><span id="waitall-82"><a href="#waitall-82"><span class="linenos">82</span></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Invalid type for array of MPI_Request objects"</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Waitall. Returns integer status code (0 == MPI_SUCCESS).
+Status is currently not handled. Requires 'requests' parameter to be an
+array or tuple of MPI_Request objects.</p>
+
+<p>Uninitialized contents of 'requests' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="waitany">
+                            <input id="waitany-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">waitany</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">requests</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="waitany-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#waitany"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="waitany-128"><a href="#waitany-128"><span class="linenos">128</span></a><span class="k">def</span><span class="w"> </span><span class="nf">waitany</span><span class="p">(</span><span class="n">requests</span><span class="p">):</span>
+</span><span id="waitany-129"><a href="#waitany-129"><span class="linenos">129</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Waitany. Returns tuple of integers, first representing</span>
+</span><span id="waitany-130"><a href="#waitany-130"><span class="linenos">130</span></a><span class="sd">    status; second - the index of request that was completed. Status is</span>
+</span><span id="waitany-131"><a href="#waitany-131"><span class="linenos">131</span></a><span class="sd">    currently not handled. Requires 'requests' parameter to be an array</span>
+</span><span id="waitany-132"><a href="#waitany-132"><span class="linenos">132</span></a><span class="sd">    or tuple of MPI_Request objects.</span>
+</span><span id="waitany-133"><a href="#waitany-133"><span class="linenos">133</span></a>
+</span><span id="waitany-134"><a href="#waitany-134"><span class="linenos">134</span></a><span class="sd">    Uninitialized contents of 'requests' (e.g., from numpy.empty()) may</span>
+</span><span id="waitany-135"><a href="#waitany-135"><span class="linenos">135</span></a><span class="sd">    cause invalid pointer dereference and segmentation faults.</span>
+</span><span id="waitany-136"><a href="#waitany-136"><span class="linenos">136</span></a><span class="sd">    """</span>
+</span><span id="waitany-137"><a href="#waitany-137"><span class="linenos">137</span></a>
+</span><span id="waitany-138"><a href="#waitany-138"><span class="linenos">138</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+</span><span id="waitany-139"><a href="#waitany-139"><span class="linenos">139</span></a>        <span class="k">return</span> <span class="n">_waitany_array_impl</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="waitany-140"><a href="#waitany-140"><span class="linenos">140</span></a>
+</span><span id="waitany-141"><a href="#waitany-141"><span class="linenos">141</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requests</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+</span><span id="waitany-142"><a href="#waitany-142"><span class="linenos">142</span></a>        <span class="n">request_buffer</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="n">requests</span><span class="p">)</span>
+</span><span id="waitany-143"><a href="#waitany-143"><span class="linenos">143</span></a>        <span class="k">return</span> <span class="n">_waitany_array_impl</span><span class="p">(</span><span class="n">request_buffer</span><span class="p">)</span>
+</span><span id="waitany-144"><a href="#waitany-144"><span class="linenos">144</span></a>
+</span><span id="waitany-145"><a href="#waitany-145"><span class="linenos">145</span></a>    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Invalid type for array of MPI_Request objects"</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Waitany. Returns tuple of integers, first representing
+status; second - the index of request that was completed. Status is
+currently not handled. Requires 'requests' parameter to be an array
+or tuple of MPI_Request objects.</p>
+
+<p>Uninitialized contents of 'requests' (e.g., from numpy.empty()) may
+cause invalid pointer dereference and segmentation faults.</p>
+</div>
+
+
+                </section>
+                <section id="allgather">
+                            <input id="allgather-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">allgather</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">send_data</span>, </span><span class="param"><span class="n">recv_data</span>, </span><span class="param"><span class="n">count</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="allgather-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#allgather"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="allgather-72"><a href="#allgather-72"><span class="linenos">72</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="allgather-73"><a href="#allgather-73"><span class="linenos">73</span></a><span class="k">def</span><span class="w"> </span><span class="nf">allgather</span><span class="p">(</span><span class="n">send_data</span><span class="p">,</span> <span class="n">recv_data</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+</span><span id="allgather-74"><a href="#allgather-74"><span class="linenos">74</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Allgather(). Returns integer status code (0 == MPI_SUCCESS)"""</span>
+</span><span id="allgather-75"><a href="#allgather-75"><span class="linenos">75</span></a>    <span class="k">assert</span> <span class="n">send_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="allgather-76"><a href="#allgather-76"><span class="linenos">76</span></a>    <span class="k">assert</span> <span class="n">recv_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="allgather-77"><a href="#allgather-77"><span class="linenos">77</span></a>
+</span><span id="allgather-78"><a href="#allgather-78"><span class="linenos">78</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Allgather</span><span class="p">(</span>
+</span><span id="allgather-79"><a href="#allgather-79"><span class="linenos">79</span></a>        <span class="n">send_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allgather-80"><a href="#allgather-80"><span class="linenos">80</span></a>        <span class="n">send_data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="allgather-81"><a href="#allgather-81"><span class="linenos">81</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">send_data</span><span class="p">),</span>
+</span><span id="allgather-82"><a href="#allgather-82"><span class="linenos">82</span></a>        <span class="n">recv_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="allgather-83"><a href="#allgather-83"><span class="linenos">83</span></a>        <span class="n">count</span><span class="p">,</span>
+</span><span id="allgather-84"><a href="#allgather-84"><span class="linenos">84</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">recv_data</span><span class="p">),</span>
+</span><span id="allgather-85"><a href="#allgather-85"><span class="linenos">85</span></a>        <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="allgather-86"><a href="#allgather-86"><span class="linenos">86</span></a>    <span class="p">)</span>
+</span><span id="allgather-87"><a href="#allgather-87"><span class="linenos">87</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Allgather(). Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="gather">
+                            <input id="gather-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">gather</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">send_data</span>, </span><span class="param"><span class="n">recv_data</span>, </span><span class="param"><span class="n">count</span>, </span><span class="param"><span class="n">root</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="gather-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#gather"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="gather-53"><a href="#gather-53"><span class="linenos">53</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="gather-54"><a href="#gather-54"><span class="linenos">54</span></a><span class="k">def</span><span class="w"> </span><span class="nf">gather</span><span class="p">(</span><span class="n">send_data</span><span class="p">,</span> <span class="n">recv_data</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
+</span><span id="gather-55"><a href="#gather-55"><span class="linenos">55</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Gather(). Returns integer status code (0 == MPI_SUCCESS)"""</span>
+</span><span id="gather-56"><a href="#gather-56"><span class="linenos">56</span></a>    <span class="k">assert</span> <span class="n">send_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="gather-57"><a href="#gather-57"><span class="linenos">57</span></a>    <span class="k">assert</span> <span class="n">recv_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="gather-58"><a href="#gather-58"><span class="linenos">58</span></a>
+</span><span id="gather-59"><a href="#gather-59"><span class="linenos">59</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Gather</span><span class="p">(</span>
+</span><span id="gather-60"><a href="#gather-60"><span class="linenos">60</span></a>        <span class="n">send_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="gather-61"><a href="#gather-61"><span class="linenos">61</span></a>        <span class="n">send_data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="gather-62"><a href="#gather-62"><span class="linenos">62</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">send_data</span><span class="p">),</span>
+</span><span id="gather-63"><a href="#gather-63"><span class="linenos">63</span></a>        <span class="n">recv_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="gather-64"><a href="#gather-64"><span class="linenos">64</span></a>        <span class="n">count</span><span class="p">,</span>
+</span><span id="gather-65"><a href="#gather-65"><span class="linenos">65</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">recv_data</span><span class="p">),</span>
+</span><span id="gather-66"><a href="#gather-66"><span class="linenos">66</span></a>        <span class="n">root</span><span class="p">,</span>
+</span><span id="gather-67"><a href="#gather-67"><span class="linenos">67</span></a>        <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="gather-68"><a href="#gather-68"><span class="linenos">68</span></a>    <span class="p">)</span>
+</span><span id="gather-69"><a href="#gather-69"><span class="linenos">69</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Gather(). Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="scatter">
+                            <input id="scatter-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">scatter</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">send_data</span>, </span><span class="param"><span class="n">recv_data</span>, </span><span class="param"><span class="n">count</span>, </span><span class="param"><span class="n">root</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="scatter-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#scatter"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="scatter-34"><a href="#scatter-34"><span class="linenos">34</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="scatter-35"><a href="#scatter-35"><span class="linenos">35</span></a><span class="k">def</span><span class="w"> </span><span class="nf">scatter</span><span class="p">(</span><span class="n">send_data</span><span class="p">,</span> <span class="n">recv_data</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
+</span><span id="scatter-36"><a href="#scatter-36"><span class="linenos">36</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Scatter(). Returns integer status code (0 == MPI_SUCCESS)"""</span>
+</span><span id="scatter-37"><a href="#scatter-37"><span class="linenos">37</span></a>    <span class="k">assert</span> <span class="n">send_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="scatter-38"><a href="#scatter-38"><span class="linenos">38</span></a>    <span class="k">assert</span> <span class="n">recv_data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">c_contiguous</span>  <span class="c1"># TODO #60</span>
+</span><span id="scatter-39"><a href="#scatter-39"><span class="linenos">39</span></a>
+</span><span id="scatter-40"><a href="#scatter-40"><span class="linenos">40</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Scatter</span><span class="p">(</span>
+</span><span id="scatter-41"><a href="#scatter-41"><span class="linenos">41</span></a>        <span class="n">send_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="scatter-42"><a href="#scatter-42"><span class="linenos">42</span></a>        <span class="n">count</span><span class="p">,</span>
+</span><span id="scatter-43"><a href="#scatter-43"><span class="linenos">43</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">send_data</span><span class="p">),</span>
+</span><span id="scatter-44"><a href="#scatter-44"><span class="linenos">44</span></a>        <span class="n">recv_data</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+</span><span id="scatter-45"><a href="#scatter-45"><span class="linenos">45</span></a>        <span class="n">recv_data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="scatter-46"><a href="#scatter-46"><span class="linenos">46</span></a>        <span class="n">_mpi_dtype</span><span class="p">(</span><span class="n">recv_data</span><span class="p">),</span>
+</span><span id="scatter-47"><a href="#scatter-47"><span class="linenos">47</span></a>        <span class="n">root</span><span class="p">,</span>
+</span><span id="scatter-48"><a href="#scatter-48"><span class="linenos">48</span></a>        <span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span>
+</span><span id="scatter-49"><a href="#scatter-49"><span class="linenos">49</span></a>    <span class="p">)</span>
+</span><span id="scatter-50"><a href="#scatter-50"><span class="linenos">50</span></a>    <span class="k">return</span> <span class="n">status</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Scatter(). Returns integer status code (0 == MPI_SUCCESS)</p>
+</div>
+
+
+                </section>
+                <section id="send">
+                            <input id="send-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">send</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">data</span>, </span><span class="param"><span class="n">dest</span>, </span><span class="param"><span class="n">tag</span><span class="o">=</span><span class="mi">0</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="send-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#send"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="send-50"><a href="#send-50"><span class="linenos">50</span></a><span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="send-51"><a href="#send-51"><span class="linenos">51</span></a><span class="w">    </span><span class="sd">"""Wrapper for MPI_Send. Returns integer status code (`0` indicates `MPI_SUCCESS`).</span>
+</span><span id="send-52"><a href="#send-52"><span class="linenos">52</span></a><span class="sd">    The default value for `tag` is set to zero as in mpi4py.</span>
+</span><span id="send-53"><a href="#send-53"><span class="linenos">53</span></a><span class="sd">    Both built-in MPI datatypes, as well as custom datatypes defined in</span>
+</span><span id="send-54"><a href="#send-54"><span class="linenos">54</span></a><span class="sd">    user code are supported; transfers of custom-type data are done</span>
+</span><span id="send-55"><a href="#send-55"><span class="linenos">55</span></a><span class="sd">    byte-by-byte in JIT-compiled code, without datatype consistency checks,</span>
+</span><span id="send-56"><a href="#send-56"><span class="linenos">56</span></a><span class="sd">    while in pure-Python calling scopes, the mpi4py's `Send()` function is</span>
+</span><span id="send-57"><a href="#send-57"><span class="linenos">57</span></a><span class="sd">    called in order to perform type checks.</span>
+</span><span id="send-58"><a href="#send-58"><span class="linenos">58</span></a><span class="sd">    """</span>
+</span><span id="send-59"><a href="#send-59"><span class="linenos">59</span></a>    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">isbuiltin</span><span class="p">:</span>
+</span><span id="send-60"><a href="#send-60"><span class="linenos">60</span></a>        <span class="k">return</span> <span class="n">__send</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+</span><span id="send-61"><a href="#send-61"><span class="linenos">61</span></a>
+</span><span id="send-62"><a href="#send-62"><span class="linenos">62</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="send-63"><a href="#send-63"><span class="linenos">63</span></a>        <span class="n">MPI</span><span class="o">.</span><span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">Send</span><span class="p">(</span>
+</span><span id="send-64"><a href="#send-64"><span class="linenos">64</span></a>            <span class="p">[</span>
+</span><span id="send-65"><a href="#send-65"><span class="linenos">65</span></a>                <span class="n">data</span><span class="p">,</span>
+</span><span id="send-66"><a href="#send-66"><span class="linenos">66</span></a>                <span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+</span><span id="send-67"><a href="#send-67"><span class="linenos">67</span></a>                <span class="n">_dtype_to_mpitype</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+</span><span id="send-68"><a href="#send-68"><span class="linenos">68</span></a>            <span class="p">],</span>
+</span><span id="send-69"><a href="#send-69"><span class="linenos">69</span></a>            <span class="n">dest</span><span class="p">,</span>
+</span><span id="send-70"><a href="#send-70"><span class="linenos">70</span></a>            <span class="n">tag</span><span class="p">,</span>
+</span><span id="send-71"><a href="#send-71"><span class="linenos">71</span></a>        <span class="p">)</span>
+</span><span id="send-72"><a href="#send-72"><span class="linenos">72</span></a>        <span class="k">return</span> <span class="n">MPI</span><span class="o">.</span><span class="n">SUCCESS</span>
+</span><span id="send-73"><a href="#send-73"><span class="linenos">73</span></a>    <span class="k">except</span> <span class="n">MPI</span><span class="o">.</span><span class="n">Exception</span> <span class="k">as</span> <span class="n">exception</span><span class="p">:</span>
+</span><span id="send-74"><a href="#send-74"><span class="linenos">74</span></a>        <span class="k">return</span> <span class="n">exception</span><span class="o">.</span><span class="n">error_code</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Send. Returns integer status code (<code>0</code> indicates <code>MPI_SUCCESS</code>).
+The default value for <code>tag</code> is set to zero as in mpi4py.
+Both built-in MPI datatypes, as well as custom datatypes defined in
+user code are supported; transfers of custom-type data are done
+byte-by-byte in JIT-compiled code, without datatype consistency checks,
+while in pure-Python calling scopes, the mpi4py's <code>Send()</code> function is
+called in order to perform type checks.</p>
+</div>
+
+
+                </section>
+                <section id="sendrecv">
+                            <input id="sendrecv-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">sendrecv</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">senddata</span>, </span><span class="param"><span class="n">dest</span>, </span><span class="param"><span class="n">recvdata</span>, </span><span class="param"><span class="n">source</span><span class="o">=-</span><span class="mi">2</span>, </span><span class="param"><span class="n">sendtag</span><span class="o">=</span><span class="mi">0</span>, </span><span class="param"><span class="n">recvtag</span><span class="o">=-</span><span class="mi">1</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="sendrecv-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#sendrecv"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="sendrecv-87"><a href="#sendrecv-87"><span class="linenos"> 87</span></a><span class="k">def</span><span class="w"> </span><span class="nf">sendrecv</span><span class="p">(</span><span class="n">senddata</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">recvdata</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">ANY_SOURCE</span><span class="p">,</span> <span class="n">sendtag</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">recvtag</span><span class="o">=</span><span class="n">ANY_TAG</span><span class="p">):</span>
+</span><span id="sendrecv-88"><a href="#sendrecv-88"><span class="linenos"> 88</span></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="sendrecv-89"><a href="#sendrecv-89"><span class="linenos"> 89</span></a><span class="sd">    Wrapper for MPI_Sendrecv. Returns integer status code (`0` indicates `MPI_SUCCESS`).</span>
+</span><span id="sendrecv-90"><a href="#sendrecv-90"><span class="linenos"> 90</span></a>
+</span><span id="sendrecv-91"><a href="#sendrecv-91"><span class="linenos"> 91</span></a><span class="sd">    Performs a simultaneous send and receive operation: sends `senddata`</span>
+</span><span id="sendrecv-92"><a href="#sendrecv-92"><span class="linenos"> 92</span></a><span class="sd">    to `dest` and receives data into `recvdata` from `source`.</span>
+</span><span id="sendrecv-93"><a href="#sendrecv-93"><span class="linenos"> 93</span></a>
+</span><span id="sendrecv-94"><a href="#sendrecv-94"><span class="linenos"> 94</span></a><span class="sd">    Mimicking MPI semantics, default value for `sendtag` is set to zero,</span>
+</span><span id="sendrecv-95"><a href="#sendrecv-95"><span class="linenos"> 95</span></a><span class="sd">    while `source` defaults to ANY_SOURCE and `recvtag` defaults to ANY_TAG.</span>
+</span><span id="sendrecv-96"><a href="#sendrecv-96"><span class="linenos"> 96</span></a>
+</span><span id="sendrecv-97"><a href="#sendrecv-97"><span class="linenos"> 97</span></a><span class="sd">    Both built-in MPI datatypes, as well as custom datatypes defined in</span>
+</span><span id="sendrecv-98"><a href="#sendrecv-98"><span class="linenos"> 98</span></a><span class="sd">    user code are supported; transfers of custom-type data are done</span>
+</span><span id="sendrecv-99"><a href="#sendrecv-99"><span class="linenos"> 99</span></a><span class="sd">    byte-by-byte in JIT-compiled code, without datatype consistency checks,</span>
+</span><span id="sendrecv-100"><a href="#sendrecv-100"><span class="linenos">100</span></a><span class="sd">    while in pure-Python calling scopes, the mpi4py's `Sendrecv()` function is</span>
+</span><span id="sendrecv-101"><a href="#sendrecv-101"><span class="linenos">101</span></a><span class="sd">    called in order to perform type checks.</span>
+</span><span id="sendrecv-102"><a href="#sendrecv-102"><span class="linenos">102</span></a><span class="sd">    """</span>
+</span><span id="sendrecv-103"><a href="#sendrecv-103"><span class="linenos">103</span></a>
+</span><span id="sendrecv-104"><a href="#sendrecv-104"><span class="linenos">104</span></a>    <span class="k">if</span> <span class="n">senddata</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">isbuiltin</span> <span class="ow">and</span> <span class="n">recvdata</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">isbuiltin</span><span class="p">:</span>
+</span><span id="sendrecv-105"><a href="#sendrecv-105"><span class="linenos">105</span></a>        <span class="k">return</span> <span class="n">__sendrecv</span><span class="p">(</span><span class="n">senddata</span><span class="p">,</span> <span class="n">dest</span><span class="p">,</span> <span class="n">recvdata</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">sendtag</span><span class="p">,</span> <span class="n">recvtag</span><span class="p">)</span>
+</span><span id="sendrecv-106"><a href="#sendrecv-106"><span class="linenos">106</span></a>
+</span><span id="sendrecv-107"><a href="#sendrecv-107"><span class="linenos">107</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="sendrecv-108"><a href="#sendrecv-108"><span class="linenos">108</span></a>        <span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">Sendrecv</span><span class="p">(</span>
+</span><span id="sendrecv-109"><a href="#sendrecv-109"><span class="linenos">109</span></a>            <span class="p">[</span><span class="n">senddata</span><span class="p">,</span> <span class="n">senddata</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">_dtype_to_mpitype</span><span class="p">(</span><span class="n">senddata</span><span class="o">.</span><span class="n">dtype</span><span class="p">)],</span>
+</span><span id="sendrecv-110"><a href="#sendrecv-110"><span class="linenos">110</span></a>            <span class="n">dest</span><span class="p">,</span>
+</span><span id="sendrecv-111"><a href="#sendrecv-111"><span class="linenos">111</span></a>            <span class="n">sendtag</span><span class="o">=</span><span class="n">sendtag</span><span class="p">,</span>
+</span><span id="sendrecv-112"><a href="#sendrecv-112"><span class="linenos">112</span></a>            <span class="n">recvbuf</span><span class="o">=</span><span class="p">[</span><span class="n">recvdata</span><span class="p">,</span> <span class="n">recvdata</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">_dtype_to_mpitype</span><span class="p">(</span><span class="n">recvdata</span><span class="o">.</span><span class="n">dtype</span><span class="p">)],</span>
+</span><span id="sendrecv-113"><a href="#sendrecv-113"><span class="linenos">113</span></a>            <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+</span><span id="sendrecv-114"><a href="#sendrecv-114"><span class="linenos">114</span></a>            <span class="n">recvtag</span><span class="o">=</span><span class="n">recvtag</span><span class="p">,</span>
+</span><span id="sendrecv-115"><a href="#sendrecv-115"><span class="linenos">115</span></a>        <span class="p">)</span>
+</span><span id="sendrecv-116"><a href="#sendrecv-116"><span class="linenos">116</span></a>        <span class="k">return</span> <span class="n">MPI</span><span class="o">.</span><span class="n">SUCCESS</span>
+</span><span id="sendrecv-117"><a href="#sendrecv-117"><span class="linenos">117</span></a>    <span class="k">except</span> <span class="n">MPI</span><span class="o">.</span><span class="n">Exception</span> <span class="k">as</span> <span class="n">exception</span><span class="p">:</span>
+</span><span id="sendrecv-118"><a href="#sendrecv-118"><span class="linenos">118</span></a>        <span class="k">return</span> <span class="n">exception</span><span class="o">.</span><span class="n">error_code</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrapper for MPI_Sendrecv. Returns integer status code (<code>0</code> indicates <code>MPI_SUCCESS</code>).</p>
+
+<p>Performs a simultaneous send and receive operation: sends <code>senddata</code>
+to <code>dest</code> and receives data into <code>recvdata</code> from <code>source</code>.</p>
+
+<p>Mimicking MPI semantics, default value for <code>sendtag</code> is set to zero,
+while <code>source</code> defaults to ANY_SOURCE and <code>recvtag</code> defaults to ANY_TAG.</p>
+
+<p>Both built-in MPI datatypes, as well as custom datatypes defined in
+user code are supported; transfers of custom-type data are done
+byte-by-byte in JIT-compiled code, without datatype consistency checks,
+while in pure-Python calling scopes, the mpi4py's <code>Sendrecv()</code> function is
+called in order to perform type checks.</p>
+</div>
+
+
+                </section>
+                <section id="size">
+                            <input id="size-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">size</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="size-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#size"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="size-17"><a href="#size-17"><span class="linenos">17</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="size-18"><a href="#size-18"><span class="linenos">18</span></a><span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">():</span>
+</span><span id="size-19"><a href="#size-19"><span class="linenos">19</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Comm_size(), in case of failure returns 0"""</span>
+</span><span id="size-20"><a href="#size-20"><span class="linenos">20</span></a>    <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intc</span><span class="p">)</span>
+</span><span id="size-21"><a href="#size-21"><span class="linenos">21</span></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">_MPI_Comm_size</span><span class="p">(</span><span class="n">_mpi_addr</span><span class="p">(</span><span class="n">_MPI_Comm_World_ptr</span><span class="p">),</span> <span class="n">value</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span id="size-22"><a href="#size-22"><span class="linenos">22</span></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="size-23"><a href="#size-23"><span class="linenos">23</span></a>        <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="size-24"><a href="#size-24"><span class="linenos">24</span></a>    <span class="k">return</span> <span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Comm_size(), in case of failure returns 0</p>
+</div>
+
+
+                </section>
+                <section id="wtime">
+                            <input id="wtime-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-numba.njit">@numba.njit()</div>
+
+        <span class="def">def</span>
+        <span class="name">wtime</span><span class="signature pdoc-code condensed">(<span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="wtime-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#wtime"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="wtime-15"><a href="#wtime-15"><span class="linenos">15</span></a><span class="nd">@numba</span><span class="o">.</span><span class="n">njit</span><span class="p">()</span>
+</span><span id="wtime-16"><a href="#wtime-16"><span class="linenos">16</span></a><span class="k">def</span><span class="w"> </span><span class="nf">wtime</span><span class="p">():</span>
+</span><span id="wtime-17"><a href="#wtime-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">"""wrapper for MPI_Wtime()"""</span>
+</span><span id="wtime-18"><a href="#wtime-18"><span class="linenos">18</span></a>    <span class="k">return</span> <span class="n">_MPI_Wtime</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>wrapper for MPI_Wtime()</p>
+</div>
+
+
+                </section>
+                <section id="REQUEST_NULL">
+                    <div class="attr variable">
+            <span class="name">REQUEST_NULL</span>        =
+<span class="default_value">738197504</span>
+
+        
+    </div>
+    <a class="headerlink" href="#REQUEST_NULL"></a>
+    
+    
+
+                </section>
+                <section id="UNDEFINED">
+                    <div class="attr variable">
+            <span class="name">UNDEFINED</span>        =
+<span class="default_value">-32766</span>
+
+        
+    </div>
+    <a class="headerlink" href="#UNDEFINED"></a>
+    
+    
+
+                </section>
+                <section id="RequestType">
+                    <div class="attr variable">
+            <span class="name">RequestType</span>        =
+<span class="default_value">&lt;class &#39;numpy.int32&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#RequestType"></a>
+    
+    
+
+                </section>
                 <section id="SUCCESS">
                     <div class="attr variable">
             <span class="name">SUCCESS</span>        =
