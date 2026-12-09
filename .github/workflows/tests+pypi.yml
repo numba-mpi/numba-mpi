@@ -87,6 +87,7 @@ jobs:
           - ubuntu-latest
           - ubuntu-24.04-arm
           - windows-latest
+          - windows-11-arm
           - macos-15-intel    # arch: Intel
           - macos-15          # arch: arm64
         python-version: ["3.11", "3.15"]
@@ -113,6 +114,12 @@ jobs:
         - platform: windows-latest
           mpi: openmpi
         - platform: windows-latest
+          mpi: intelmpi
+        - platform: windows-11-arm
+          mpi: mpich
+        - platform: windows-11-arm
+          mpi: openmpi
+        - platform: windows-11-arm
           mpi: intelmpi
       fail-fast: false
     runs-on: ${{ matrix.platform }}
