@@ -100,7 +100,7 @@ jobs:
           mpi: msmpi
         - platform: macos-15
           mpi: intelmpi
-        - python-version: "3.14"
+        - python-version: "3.15"
           platform: macos-15-intel
         - platform: ubuntu-latest
           mpi: msmpi
