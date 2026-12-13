@@ -1,13 +1,15 @@
-"""file contains MPI_Allreduce() implementations"""
+"""FILE CONTAINS MPI_ALLREDUCE() IMPLEMENTATIONS"""
 
 import ctypes
 from numbers import Number
 
 import numpy as np
+from mpi4py import MPI
 from numba.core import types
 from numba.extending import overload
 
-from numba_mpi.api.operator import Operator
+from numba_mpi.api.custom_dtypes import _dtype_to_mpitype
+from numba_mpi.api.operator import Operator, _mpi_op_to_mpi4py
 from numba_mpi.common import _MPI_Comm_World_ptr, _MpiComm, _MpiDatatype, _MpiOp, libmpi
 from numba_mpi.utils import _mpi_addr, _mpi_dtype
 
@@ -31,6 +33,7 @@ def allreduce(
     Returns integer status code (0 == MPI_SUCCESS)
     """
     if isinstance(sendobj, Number):
+        print("number")
         # reduce a single number
         sendobj = np.array([sendobj])
         status = _MPI_Allreduce(
@@ -43,16 +46,28 @@ def allreduce(
         )
 
     elif isinstance(sendobj, np.ndarray):
-        # reduce an array
-        sendobj = np.ascontiguousarray(sendobj)
-        status = _MPI_Allreduce(
-            sendobj.ctypes.data,
-            recvobj.ctypes.data,
-            sendobj.size,
-            _mpi_dtype(sendobj),
-            _mpi_addr(operator),
-            _mpi_addr(_MPI_Comm_World_ptr),
-        )
+        if sendobj.dtype.isbuiltin:
+            # reduce an array
+            sendobj = np.ascontiguousarray(sendobj)
+            status = _MPI_Allreduce(
+                sendobj.ctypes.data,
+                recvobj.ctypes.data,
+                sendobj.size,
+                _mpi_dtype(sendobj),
+                _mpi_addr(operator),
+                _mpi_addr(_MPI_Comm_World_ptr),
+            )
+            return
+
+        try:
+            MPI.COMM_WORLD.Allreduce(
+                [sendobj, sendobj.size, _dtype_to_mpitype(sendobj.dtype)],
+                [recvobj, recvobj.size, _dtype_to_mpitype(recvobj.dtype)],
+                _mpi_op_to_mpi4py[operator],
+            )
+            status = MPI.SUCCESS
+        except MPI.Exception as exception:
+            return exception.error_code
 
     else:
         raise TypeError(f"Unsupported type {sendobj.__class__.__name__}")
