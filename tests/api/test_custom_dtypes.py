@@ -384,7 +384,7 @@ def test_allreduce_custom_dtypes(allr):
 
     numba_mpi.type_commit(custom_type)
 
-    def custom_sum_func(invec, inoutvec, datatype):
+    def custom_sum_func(invec, inoutvec, datatype):  # pylint: disable=unused-argument
         a = np.frombuffer(invec, dtype=custom_dtype)
         b = np.frombuffer(inoutvec, dtype=custom_dtype)
 
