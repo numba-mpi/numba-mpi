@@ -10,7 +10,14 @@ from numba.extending import overload
 
 from numba_mpi.api.custom_dtypes import _dtype_to_mpitype
 from numba_mpi.api.operator import Operator, _mpi_op_to_mpi4py
-from numba_mpi.common import _MPI_Comm_World_ptr, _MpiComm, _MpiDatatype, _MpiOp, libmpi
+from numba_mpi.common import (
+    ZERO_SIZE_BYTE_ARRAY,
+    _MPI_Comm_World_ptr,
+    _MpiComm,
+    _MpiDatatype,
+    _MpiOp,
+    libmpi,
+)
 from numba_mpi.utils import _mpi_addr, _mpi_dtype
 
 _MPI_Allreduce = libmpi.MPI_Allreduce
@@ -57,7 +64,7 @@ def allreduce(
                 _mpi_addr(operator),
                 _mpi_addr(_MPI_Comm_World_ptr),
             )
-            return
+            return status
 
         try:
             MPI.COMM_WORLD.Allreduce(
@@ -110,11 +117,18 @@ def ol_allreduce(
         def impl(sendobj, recvobj, operator=Operator.SUM):
             sendobj = np.ascontiguousarray(sendobj)
 
+            datasize = sendobj.size
+
+            dtype = _mpi_dtype(sendobj)
+
+            if dtype == _mpi_dtype(ZERO_SIZE_BYTE_ARRAY):
+                datasize = sendobj.nbytes
+
             status = _MPI_Allreduce(
                 sendobj.ctypes.data,
                 recvobj.ctypes.data,
-                sendobj.size,
-                _mpi_dtype(sendobj),
+                datasize,
+                dtype,
                 _mpi_addr(operator),
                 _mpi_addr(_MPI_Comm_World_ptr),
             )

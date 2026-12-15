@@ -32,6 +32,12 @@ def jit_waitall(requests):
     return numba_mpi.waitall(requests)
 
 
+@numba.njit()
+def jit_allreduce(sendobj, recvobj, operator):
+    """helper function to produce a jitted version of `allreduce`"""
+    return numba_mpi.allreduce(sendobj, recvobj, operator)
+
+
 # pylint: disable=too-many-arguments,too-many-positional-arguments
 @numba.njit()
 def jit_sendrecv(
@@ -347,3 +353,50 @@ def test_isend_irecv_custom_dtypes(isnd, ircv, wa):
     np.testing.assert_equal(p_recv, desired)
 
     numba_mpi.type_free(some_type)
+
+
+@pytest.mark.parametrize(
+    "allr",
+    (
+        pytest.param(numba_mpi.allreduce, id="numba disabled"),
+        pytest.param(jit_allreduce, id="numba enabled"),
+    ),
+)
+def test_allreduce_custom_dtypes(allr):
+
+    custom_dtype = np.dtype(
+        [
+            ("a", np.int64),
+            ("b", np.float64),
+            ("c", np.float64),
+        ],
+        align=True,
+    )
+
+    a = (100, 11.125, 22.25)
+
+    custom_type = numba_mpi.type_create_struct(custom_dtype)
+
+    send_a = np.array([a], dtype=custom_dtype)
+    recv_a = np.zeros_like(send_a)
+
+    exp_a = np.array([tuple(a_ * numba_mpi.size() for a_ in a)], dtype=custom_dtype)
+
+    numba_mpi.type_commit(custom_type)
+
+    def custom_sum_func(invec, inoutvec, datatype):
+        a = np.frombuffer(invec, dtype=custom_dtype)
+        b = np.frombuffer(inoutvec, dtype=custom_dtype)
+
+        b["a"] += a["a"]
+        b["b"] += a["b"]
+        b["c"] += a["c"]
+
+    custom_sum_op = numba_mpi.op_create(custom_sum_func)
+
+    allr(send_a, recv_a, custom_sum_op)
+
+    np.testing.assert_equal(recv_a, exp_a)
+
+    numba_mpi.type_free(custom_type)
+    numba_mpi.op_free(custom_sum_op)
