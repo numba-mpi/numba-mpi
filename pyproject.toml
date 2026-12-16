@@ -3,8 +3,6 @@ profile = "black"
 
 [tool.mypy]
 files = ["numba_mpi"]
-# temporarily disabled until the existing code is comaptible.
-disable_error_code = ["assignment", "misc", "var-annotated"]
 
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
