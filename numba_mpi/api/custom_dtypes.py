@@ -8,8 +8,8 @@ from mpi4py import MPI
 
 from numba_mpi.common import _MPI4PY_DTYPES
 
-__DTYPE_TO_MPITYPE = {}
-__MPIPY2F_TO_DTYPE = {}
+__DTYPE_TO_MPITYPE: dict[np.dtype, MPI.Datatype] = {}
+__MPIPY2F_TO_DTYPE: dict[int, np.dtype] = {}
 
 
 def type_commit(mpi_type):
