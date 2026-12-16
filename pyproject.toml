@@ -1,6 +1,11 @@
 [tool.isort]
 profile = "black"
 
+[tool.mypy]
+files = ["numba_mpi"]
+# temporarily disabled until the existing code is comaptible.
+disable_error_code = ["assignment", "misc", "var-annotated"]
+
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
 version_scheme = "post-release"
@@ -41,7 +46,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-tests = ["pytest", "py-pde"]
+tests = ["pytest", "py-pde","mypy","types-psutil"]
 CI_version_pins = ["pytest==9.0.1"]
 
 [project.urls]
