@@ -2,9 +2,9 @@
 .. include::../README.md
 """
 
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _version
 
-from .api import custom_dtypes
 from .api.allreduce import allreduce
 from .api.barrier import barrier
 from .api.bcast import bcast
@@ -33,8 +33,10 @@ from .common import REQUEST_NULL, UNDEFINED, RequestType
 
 SUCCESS = 0
 
+__all__ = tuple(name for name in globals() if not name.startswith("_"))
+
 try:
-    __version__ = version(__name__)
-except PackageNotFoundError:
+    __version__ = _version(__name__)
+except _PackageNotFoundError:
     # package is not installed
     pass
