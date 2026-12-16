@@ -29,6 +29,18 @@ jobs:
     - run: |
         pylint --ignored-modules=mpi4py --disable=fixme,duplicate-code $(git ls-files '*.py' | grep -v -e ^tests/paper_listings)
 
+  mypy:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+    - uses: mpi4py/setup-mpi@v1
+    - run: |
+        pip install --only-binary=:all: -e .[tests,CI_version_pins]
+    - run: mypy
+
   precommit:
     runs-on: ubuntu-latest
     steps:
@@ -79,7 +91,7 @@ jobs:
           prop_path: 'creators'
 
   build:
-    needs: [pylint, precommit, pdoc, zenodo_json]
+    needs: [pylint, mypy, precommit, pdoc, zenodo_json]
     strategy:
       matrix:
         mpi-np: [2, 3]
