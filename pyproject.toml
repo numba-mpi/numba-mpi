@@ -46,7 +46,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-tests = ["pytest", "py-pde","mypy"]
+tests = ["pytest", "py-pde","mypy","types-psutil"]
 CI_version_pins = ["pytest==9.0.1"]
 
 [project.urls]
