@@ -14,7 +14,13 @@ def jit_allreduce(sendobj, recvobj, operator):
     return mpi.allreduce(sendobj, recvobj, operator)
 
 
-@pytest.mark.parametrize("allreduce", (mpi.allreduce, jit_allreduce))
+@pytest.mark.parametrize(
+    "allreduce",
+    (
+        pytest.param(mpi.allreduce, id="numba disabled"),
+        pytest.param(jit_allreduce, id="numba enabled"),
+    ),
+)
 @pytest.mark.parametrize(
     "op_mpi, op_np",
     (

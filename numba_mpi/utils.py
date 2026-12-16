@@ -5,7 +5,7 @@ import numpy as np
 from mpi4py.MPI import BYTE, _addressof
 from numba.core import cgutils, types
 
-from .common import _MPI_DTYPES, _MpiComm, _MpiDatatype
+from .common import _MPI_DTYPES, RequestType, _MpiComm, _MpiDatatype
 
 
 def _mpi_dtype(arr):
@@ -58,6 +58,10 @@ def _mpi_addr_njit(ptr):
         )[0]
 
     return impl
+
+
+def _cast_mpi4py_req_to_reqtype(req):
+    return np.uintp(req.handle).astype(RequestType)
 
 
 # https://stackoverflow.com/questions/61509903/how-to-pass-array-pointer-to-numba-function
