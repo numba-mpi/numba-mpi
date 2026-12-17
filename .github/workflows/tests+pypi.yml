@@ -99,21 +99,14 @@ jobs:
           - ubuntu-latest
           - ubuntu-24.04-arm
           - windows-latest
-          - macos-15-intel    # arch: Intel
-          - macos-15          # arch: arm64
+          - macos-15
         python-version: ["3.11", "3.15"]
         mpi: [ 'mpich', 'openmpi', 'msmpi', 'intelmpi']
         exclude:
-        - platform: macos-15-intel
-          mpi: msmpi
-        - platform: macos-15-intel
-          mpi: intelmpi
         - platform: macos-15
           mpi: msmpi
         - platform: macos-15
           mpi: intelmpi
-        - python-version: "3.15"
-          platform: macos-15-intel
         - platform: ubuntu-latest
           mpi: msmpi
         - platform: ubuntu-24.04-arm
