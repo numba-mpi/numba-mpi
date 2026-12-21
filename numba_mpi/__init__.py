@@ -18,7 +18,7 @@ from .api.error_class import error_class
 from .api.initialized import initialized
 from .api.irecv import irecv
 from .api.isend import isend
-from .api.operator import Operator
+from .api.operator import Operator, op_create, op_free
 from .api.query_thread import query_thread
 from .api.rank import rank
 from .api.recv import recv
