@@ -5,18 +5,20 @@ import os
 import sys
 from ctypes.util import find_library
 from pathlib import Path
+from typing import Any
 
 import numba
 import numpy as np
 import psutil
 from mpi4py import MPI
+from numpy.typing import NDArray
 
 # pylint: disable=protected-access
-_MPI_Comm_World_ptr = MPI._addressof(MPI.COMM_WORLD)
-REQUEST_NULL = MPI.REQUEST_NULL.handle
-UNDEFINED = MPI.UNDEFINED
+_MPI_Comm_World_ptr: int = MPI._addressof(MPI.COMM_WORLD)
+REQUEST_NULL: int = MPI.REQUEST_NULL.handle
+UNDEFINED: int = MPI.UNDEFINED
 
-_MPI4PY_DTYPES = {
+_MPI4PY_DTYPES: dict[np.dtype[Any], MPI.Datatype] = {
     np.dtype("uint8"): MPI.UINT8_T,
     np.dtype("uint16"): MPI.UINT16_T,
     np.dtype("uint32"): MPI.UINT32_T,
@@ -30,15 +32,20 @@ _MPI4PY_DTYPES = {
     np.dtype("complex128"): MPI.C_DOUBLE_COMPLEX,
 }
 
-_MPI_DTYPES = {k: MPI._addressof(v) for k, v in _MPI4PY_DTYPES.items()}
+_MPI_DTYPES: dict[np.dtype[Any], int] = {
+    k: MPI._addressof(v) for k, v in _MPI4PY_DTYPES.items()
+}
 
-ZERO_SIZE_BYTE_ARRAY = np.empty(shape=0, dtype=np.byte)
+ZERO_SIZE_BYTE_ARRAY: NDArray[np.byte] = np.empty(shape=0, dtype=np.byte)
 
+_MpiComm: type[ctypes.c_int] | type[ctypes.c_void_p]
 if MPI._sizeof(MPI.Comm) == ctypes.sizeof(ctypes.c_int):
     _MpiComm = ctypes.c_int
 else:
     _MpiComm = ctypes.c_void_p
 
+_MpiDatatype: type[ctypes.c_int] | type[ctypes.c_void_p]
+_MpiOp: type[ctypes.c_int] | type[ctypes.c_void_p]
 if MPI._sizeof(MPI.Datatype) == ctypes.sizeof(ctypes.c_int):
     _MpiDatatype = ctypes.c_int
     _MpiOp = ctypes.c_int
@@ -46,6 +53,7 @@ else:
     _MpiDatatype = ctypes.c_void_p
     _MpiOp = ctypes.c_void_p
 
+RequestType: type[np.intc] | type[np.uintp]
 if MPI._sizeof(MPI.Request) == ctypes.sizeof(ctypes.c_int):
     RequestType = np.intc
 else:
@@ -58,16 +66,16 @@ _MpiRequestPtr = ctypes.c_void_p
 
 # TODO: add proper handling of status objects
 @numba.njit
-def create_status_buffer(count=1):
+def create_status_buffer(count: int = 1) -> NDArray[np.intc]:
     """Helper function for creating numpy array storing pointers to MPI_Status results."""
     return np.empty(count * 5, dtype=np.intc)
 
 
-LIB = None
-names = ("mpich", "mpi", "msmpi", "impi")
+LIB: str | None = None
+names: tuple[str, ...] = ("mpich", "mpi", "msmpi", "impi")
 
 ps = psutil.Process(os.getpid())
-windows = os.name == "nt"
+windows: bool = os.name == "nt"
 if hasattr(ps, "memory_maps"):
     for dll in ps.memory_maps():
         path = Path(dll.path)
@@ -94,7 +102,7 @@ if LIB is None:
 
 libmpi = ctypes.CDLL(LIB)
 
-send_recv_args = [
+send_recv_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = [
     ctypes.c_void_p,
     ctypes.c_int,
     _MpiDatatype,
@@ -103,4 +111,6 @@ send_recv_args = [
     _MpiComm,
 ]
 
-send_recv_async_args = send_recv_args + [_MpiRequestPtr]
+send_recv_async_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = (
+    send_recv_args + [_MpiRequestPtr]
+)

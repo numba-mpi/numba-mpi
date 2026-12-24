@@ -3,13 +3,15 @@ not using JIT compilation, and constitute thin wrappers
 arround mpi4py API with additional logic for housekeeping
 of custom type catalogue for use in numba-mpi"""
 
+from typing import Any
+
 import numpy as np
 from mpi4py import MPI
 
 from numba_mpi.common import _MPI4PY_DTYPES
 
-__DTYPE_TO_MPITYPE = {}
-__MPIPY2F_TO_DTYPE = {}
+__DTYPE_TO_MPITYPE: dict[np.dtype[Any], MPI.Datatype] = {}
+__MPIPY2F_TO_DTYPE: dict[int, np.dtype[Any]] = {}
 
 
 def type_commit(mpi_type):
