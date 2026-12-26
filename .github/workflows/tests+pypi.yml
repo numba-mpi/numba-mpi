@@ -149,7 +149,7 @@ jobs:
         env:
           NUMBA_JIT_COVERAGE: 1
         run: |
-          pip install coverage
+          pip install coverage==7.17.0  # 7.18 breaks NUMBA_JIT_COVERAGE
           mpiexec -n ${{ matrix.mpi-np }} coverage run --parallel-mode --source=numba_mpi -m pytest --durations=10 -p no:unraisableexception -We
           coverage combine
           coverage report
