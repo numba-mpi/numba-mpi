@@ -12,7 +12,7 @@
 [![Anaconda-Server Badge](https://anaconda.org/conda-forge/Numba-MPI/badges/version.svg)](https://anaconda.org/conda-forge/Numba-MPI)
 [![AUR package](https://repology.org/badge/version-for-repo/aur/python:Numba-MPI.svg)](https://aur.archlinux.org/packages/python-Numba-MPI)
 [![DOI](https://zenodo.org/badge/316911228.svg)](https://zenodo.org/badge/latestdoi/316911228)
-[![codecov](https://codecov.io/gh/mpiwowar1/numba-mpi/branch/main/graph/badge.svg)](https://codecov.io/gh/mpiwowar1/numba-mpi) <!-- TODO: Replace "mpiwowar1" with "numba-mpi" once this is merged into the main repo. -->
+[![codecov](https://codecov.io/gh/numba-mpi/numba-mpi/branch/main/graph/badge.svg)](https://codecov.io/gh/numba-mpi/numba-mpi)
 
 ## Overview
 
